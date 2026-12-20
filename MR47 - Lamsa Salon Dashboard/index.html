@@ -72,11 +72,12 @@ tr:last-child td{border-bottom:none}
 .s-wait{background:#FFF3E6;color:#B4530A}
 .s-late{background:#FDECEC;color:#B32020}
 .tbl-wrap{overflow-x:auto}
-.chart{display:flex;align-items:flex-end;gap:.5rem;height:150px;padding-top:.6rem}
-.bar{flex:1;background:var(--blue-soft);border-radius:6px 6px 0 0;position:relative;min-height:6px}
-.bar span{position:absolute;inset-inline:0;bottom:-1.4rem;text-align:center;font-size:.68rem;color:var(--muted)}
-.bar i{position:absolute;inset:0;background:var(--blue);border-radius:6px 6px 0 0;display:block}
-.bar b{position:absolute;top:-1.25rem;inset-inline:0;text-align:center;font-size:.66rem;font-family:var(--f-num);color:var(--muted);font-weight:600}
+.chart{display:flex;align-items:stretch;gap:.55rem;height:180px;padding-top:1.2rem}
+.col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:.4rem;text-align:center;min-width:0}
+.bwrap{position:relative;flex:1;display:flex;align-items:flex-end;background:linear-gradient(180deg,transparent,rgba(37,99,235,.05));border-radius:6px}
+.bwrap i{display:block;width:100%;height:var(--h);background:var(--blue);border-radius:6px 6px 0 0;min-height:6px}
+.bwrap b{position:absolute;bottom:calc(var(--h) + 4px);inset-inline:0;font-size:.66rem;font-family:var(--f-num);color:var(--muted);font-weight:600}
+.col span{font-size:.68rem;color:var(--muted);white-space:nowrap}
 .staff{display:grid;gap:.7rem}
 .staff .row{display:grid;gap:.3rem}
 .staff .who{display:flex;justify-content:space-between;font-size:.84rem}
@@ -112,7 +113,7 @@ footer{padding:1.4rem;font-size:.76rem;color:var(--muted);text-align:center}
       <button data-go="team">✂ الفريق</button>
       <button data-go="reports">▤ التقارير</button>
     </nav>
-    <div class="foot">فرع المعادي · وردية النهاردة<br>١١:٠٠ ص — ٩:٠٠ م</div>
+    <div class="foot">فرع المعادي · وردية النهاردة<br>11:00 ص — 9:00 م</div>
   </aside>
 
   <div class="main" id="main">
@@ -128,7 +129,7 @@ footer{padding:1.4rem;font-size:.76rem;color:var(--muted);text-align:center}
     <div class="content">
       <section class="view on" id="v-overview">
         <div class="pagehead">
-          <div><h1>نظرة عامة</h1><p>السبت ٢٠ ديسمبر · فرع المعادي</p></div>
+          <div><h1>نظرة عامة</h1><p>السبت 20 ديسمبر · فرع المعادي</p></div>
           <div style="display:flex;gap:.5rem;flex-wrap:wrap">
             <button class="btn">تصدير CSV</button>
             <button class="btn primary" data-go="appointments">+ ميعاد جديد</button>
@@ -144,17 +145,8 @@ footer{padding:1.4rem;font-size:.76rem;color:var(--muted);text-align:center}
 
         <div class="grid2">
           <div class="card">
-            <div class="cardhead"><div><h2>إيراد آخر ٧ أيام</h2><div class="sub">الإجمالي 47,900 ج.م · متوسط 6,843 ج.م</div></div><span class="chip">بالجنيه</span></div>
-            <div class="chart" role="img" aria-label="إيراد الأسبوع: الأحد 6100، الاتنين 5400، الثلاثاء 6900، الأربعاء 7200، الخميس 8900، الجمعة 4900، السبت 8450">
-              <div class="bar"><b>6.1</b><i style="height:69%"></i><span>أحد</span></div>
-              <div class="bar"><b>5.4</b><i style="height:61%"></i><span>اتنين</span></div>
-              <div class="bar"><b>6.9</b><i style="height:78%"></i><span>تلات</span></div>
-              <div class="bar"><b>7.2</b><i style="height:81%"></i><span>أربع</span></div>
-              <div class="bar"><b>8.9</b><i style="height:100%"></i><span>خميس</span></div>
-              <div class="bar"><b>4.9</b><i style="height:55%"></i><span>جمعة</span></div>
-              <div class="bar"><b>8.4</b><i style="height:94%"></i><span>سبت</span></div>
-            </div>
-            <div style="height:1.6rem"></div>
+            <div class="cardhead"><div><h2>إيراد آخر 7 أيام</h2><div class="sub">الإجمالي 47,900 ج.م · متوسط 6,843 ج.م</div></div><span class="chip">بالجنيه</span></div>
+            <div class="chart" role="img" aria-label="إيراد الأسبوع: أحد 6100، اتنين 5400، تلات 6900، أربع 7200، خميس 8900، جمعة 4900، سبت 8450"><div class="col"><div class="bwrap" style="--h:69%"><i></i><b>6.1</b></div><span>أحد</span></div><div class="col"><div class="bwrap" style="--h:61%"><i></i><b>5.4</b></div><span>اتنين</span></div><div class="col"><div class="bwrap" style="--h:78%"><i></i><b>6.9</b></div><span>تلات</span></div><div class="col"><div class="bwrap" style="--h:81%"><i></i><b>7.2</b></div><span>أربع</span></div><div class="col"><div class="bwrap" style="--h:100%"><i></i><b>8.9</b></div><span>خميس</span></div><div class="col"><div class="bwrap" style="--h:55%"><i></i><b>4.9</b></div><span>جمعة</span></div><div class="col"><div class="bwrap" style="--h:94%"><i></i><b>8.4</b></div><span>سبت</span></div></div>
           </div>
 
           <div class="card">
@@ -165,23 +157,23 @@ footer{padding:1.4rem;font-size:.76rem;color:var(--muted);text-align:center}
               <div class="row"><div class="who"><b>سارة — أظافر</b><span>64%</span></div><div class="track o"><i style="width:64%"></i></div></div>
               <div class="row"><div class="who"><b>مي — تنظيف بشرة</b><span>45%</span></div><div class="track o"><i style="width:45%"></i></div></div>
             </div>
-            <p class="note" style="margin-top:1rem">سارة ومي عندهم فاضي بعد ٥ العصر — ينفع تتحوّل لهم حجوزات.</p>
+            <p class="note" style="margin-top:1rem">سارة ومي عندهم فاضي بعد 5 العصر — ينفع تتحوّل لهم حجوزات.</p>
           </div>
         </div>
 
         <div class="card">
-          <div class="cardhead"><div><h2>الجاي النهاردة</h2><div class="sub">٤ مواعيد قدامك</div></div><button class="btn" data-go="appointments">كل المواعيد</button></div>
+          <div class="cardhead"><div><h2>الجاي النهاردة</h2><div class="sub">4 مواعيد قدامك</div></div><button class="btn" data-go="appointments">كل المواعيد</button></div>
           <div class="list">
             <div class="appt"><time>12:30</time><div class="who"><b>منى عبد الرحمن</b><span>قص + سيشوار · هبة</span></div><span class="status s-ok">مؤكد</span></div>
             <div class="appt"><time>1:15</time><div class="who"><b>ياسمين طارق</b><span>صبغة كاملة · هبة</span></div><span class="status s-wait">لم تصل</span></div>
             <div class="appt"><time>2:00</time><div class="who"><b>دعاء سمير</b><span>مناكير · سارة</span></div><span class="status s-ok">مؤكد</span></div>
-            <div class="appt"><time>2:45</time><div class="who"><b>هند مصطفى</b><span>تنظيف بشرة · مي</span></div><span class="status s-late">متأخرة ١٠ د</span></div>
+            <div class="appt"><time>2:45</time><div class="who"><b>هند مصطفى</b><span>تنظيف بشرة · مي</span></div><span class="status s-late">متأخرة 10 د</span></div>
           </div>
         </div>
       </section>
 
       <section class="view" id="v-appointments">
-        <div class="pagehead"><div><h1>المواعيد</h1><p>٢٣ ميعاد · السبت ٢٠ ديسمبر</p></div><button class="btn primary">+ ميعاد جديد</button></div>
+        <div class="pagehead"><div><h1>المواعيد</h1><p>23 ميعاد · السبت 20 ديسمبر</p></div><button class="btn primary">+ ميعاد جديد</button></div>
         <div class="card">
           <div class="tbl-wrap">
             <table>
@@ -203,7 +195,7 @@ footer{padding:1.4rem;font-size:.76rem;color:var(--muted);text-align:center}
       </section>
 
       <section class="view" id="v-clients">
-        <div class="pagehead"><div><h1>العميلات</h1><p>٣٤١ عميلة · ١٢٦ زيارة الشهر ده</p></div><button class="btn">تصدير</button></div>
+        <div class="pagehead"><div><h1>العميلات</h1><p>341 عميلة · 126 زيارة الشهر ده</p></div><button class="btn">تصدير</button></div>
         <div class="card">
           <div class="tbl-wrap">
             <table>
@@ -218,16 +210,16 @@ footer{padding:1.4rem;font-size:.76rem;color:var(--muted);text-align:center}
             </table>
           </div>
         </div>
-        <div class="card"><h2 style="margin-bottom:.4rem">فرص متابعة</h2><p class="note">٩ عميلات عدّى عليهم ٦ أسابيع من غير زيارة وآخر صرف لكل واحدة فوق 1,500 ج.م. المنصة بتجهّز رسالة متابعة باسم كل واحدة.</p></div>
+        <div class="card"><h2 style="margin-bottom:.4rem">فرص متابعة</h2><p class="note">9 عميلات عدّى عليهم 6 أسابيع من غير زيارة وآخر صرف لكل واحدة فوق 1,500 ج.م. المنصة بتجهّز رسالة متابعة باسم كل واحدة.</p></div>
       </section>
 
       <section class="view" id="v-team">
-        <div class="pagehead"><div><h1>الفريق</h1><p>٤ عضوات · وردية واحدة</p></div><button class="btn primary">+ إضافة عضوة</button></div>
+        <div class="pagehead"><div><h1>الفريق</h1><p>4 عضوات · وردية واحدة</p></div><button class="btn primary">+ إضافة عضوة</button></div>
         <div class="kpis">
           <div class="kpi"><div class="lbl">ساعات مشغولة اليوم</div><div class="val">27.5</div><div class="delta">من 34 ساعة متاحة</div></div>
           <div class="kpi"><div class="lbl">إيراد لكل عضوة</div><div class="val">2,112</div><div class="delta">متوسط اليوم</div></div>
           <div class="kpi"><div class="lbl">عمولات مستحقة</div><div class="val">1,180</div><div class="delta">تُصرف آخر الشهر</div></div>
-          <div class="kpi"><div class="lbl">تقييم العميلات</div><div class="val">4.7</div><div class="delta">من ٥ · ٨٩ تقييم</div></div>
+          <div class="kpi"><div class="lbl">تقييم العميلات</div><div class="val">4.7</div><div class="delta">من 5 · 89 تقييم</div></div>
         </div>
         <div class="card">
           <div class="staff">
@@ -240,15 +232,15 @@ footer{padding:1.4rem;font-size:.76rem;color:var(--muted);text-align:center}
       </section>
 
       <section class="view" id="v-reports">
-        <div class="pagehead"><div><h1>التقارير</h1><p>ديسمبر · حتى ٢٠</p></div></div>
+        <div class="pagehead"><div><h1>التقارير</h1><p>ديسمبر · حتى 20</p></div></div>
         <div class="kpis">
           <div class="kpi"><div class="lbl">إيراد الشهر</div><div class="val">118,400</div><div class="delta up">▲ 8% عن نوفمبر</div></div>
-          <div class="kpi"><div class="lbl">خدمات منفذة</div><div class="val">312</div><div class="delta">٣٤ خدمة مختلفة</div></div>
-          <div class="kpi"><div class="lbl">نسبة إعادة الزيارة</div><div class="val">64%</div><div class="delta">خلال ٤٥ يوم</div></div>
+          <div class="kpi"><div class="lbl">خدمات منفذة</div><div class="val">312</div><div class="delta">34 خدمة مختلفة</div></div>
+          <div class="kpi"><div class="lbl">نسبة إعادة الزيارة</div><div class="val">64%</div><div class="delta">خلال 45 يوم</div></div>
           <div class="kpi"><div class="lbl">إلغاء</div><div class="val">5.2%</div><div class="delta down">▼ 1.1%</div></div>
         </div>
         <div class="card">
-          <h2 style="margin-bottom:.6rem">أعلى ٥ خدمات</h2>
+          <h2 style="margin-bottom:.6rem">أعلى 5 خدمات</h2>
           <div class="tbl-wrap">
             <table><thead><tr><th>الخدمة</th><th>عدد</th><th>الإيراد</th><th>متوسط السعر</th></tr></thead>
             <tbody>
