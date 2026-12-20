@@ -2,27 +2,293 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lamsa Interior - demo</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لمسة — تصميم داخلي وتنفيذ شقق وفلل ومكاتب</title>
+<meta name="description" content="لمسة: تصميم داخلي وتنفيذ في القاهرة. أسعار بالمتر، مخططات ثلاثية الأبعاد قبل التنفيذ، وجدول زمني مكتوب.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23171717'/%3E%3Cpath d='M18 44V26l14-8 14 8v18' stroke='%23C9A227' stroke-width='3' fill='none'/%3E%3Cpath d='M26 44V34h12v10' stroke='%23F4F1EA' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Inter',sans-serif;background:#0a0a0a;color:#e0e0e0;min-height:100vh;display:flex;align-items:center;justify-content:center}
-.hero{text-align:center;padding:60px 40px;max-width:650px}
-.badge{display:inline-block;padding:6px 18px;border-radius:20px;font-size:0.8em;font-weight:600;background:#6b728022;color:#6b7280;border:1px solid #6b728044;margin-bottom:28px}
-h1{font-size:2.4em;font-weight:700;color:#fff;margin-bottom:16px}
-p{color:#9a9a9a;font-size:1.1em;line-height:1.7;margin-bottom:40px}
-.status{display:inline-flex;align-items:center;gap:8px;padding:12px 28px;border-radius:12px;background:#1a1a1a;border:1px solid #2e2e2e;font-size:0.9em;color:#6b6b6b}
-.dot{width:8px;height:8px;border-radius:50%;background:#fbbf24;animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+:root{
+  --bg:#FCFBF8; --ink:#171717; --muted:#6F6A62; --sand:#EFE9E1; --sand-2:#E2D9CC;
+  --gold:#A16207; --line:#E0D8CC; --white:#fff;
+  --f-display:'Amiri',serif; --f-body:'Tajawal',sans-serif; --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);line-height:1.8;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--f-display);line-height:1.15;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+a{color:inherit;text-decoration:none}
+img,svg{max-width:100%;display:block}
+.wrap{width:min(100% - 2.4rem,1160px);margin-inline:auto}
+.skip{position:absolute;inset-inline-start:-9999px;background:var(--ink);color:#fff;padding:.7rem 1.1rem;z-index:99}
+.skip:focus{inset-inline-start:1rem}
+header{position:sticky;top:0;z-index:40;background:rgba(252,251,248,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:1.4rem;min-height:72px}
+.logo{font-family:var(--f-display);font-size:1.4rem;font-weight:700}
+.logo small{font-family:var(--f-body);font-size:.6rem;letter-spacing:.3em;color:var(--muted);display:block;font-weight:400;margin-top:-4px}
+nav ul{display:none;gap:1.6rem;list-style:none;margin:0;padding:0;font-size:.93rem;color:var(--muted)}
+nav ul a:hover{color:var(--ink)}
+.bar .talk{margin-inline-start:auto;border:1px solid var(--ink);border-radius:999px;padding:.5rem 1.2rem;font-size:.87rem;min-height:44px;display:inline-flex;align-items:center}
+.bar .talk:hover{background:var(--ink);color:#fff}
+@media(min-width:900px){nav ul{display:flex}}
+.hero{padding:clamp(2.4rem,7vw,5rem) 0 clamp(2rem,5vw,3.5rem)}
+.hero-grid{display:grid;gap:2.4rem;align-items:end}
+@media(min-width:900px){.hero-grid{grid-template-columns:1.1fr .9fr;gap:3.4rem}}
+.eyebrow{font-size:.74rem;letter-spacing:.28em;color:var(--gold);margin-bottom:1.4rem;display:block}
+.hero h1{font-size:clamp(2.5rem,6.6vw,4.4rem);font-weight:700}
+.hero p{color:var(--muted);max-width:44ch;margin-top:1.2rem;font-size:1.02rem}
+.hero .row{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.8rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:.8rem 1.6rem;border-radius:999px;font-weight:700;font-size:.94rem;border:1px solid transparent;cursor:pointer;font-family:var(--f-body)}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.line{border-color:var(--ink);color:var(--ink);background:transparent}
+.hero-art{aspect-ratio:5/4;background:linear-gradient(160deg,#F1EAE0,#DED3C4);border:1px solid var(--line);border-radius:4px;position:relative;overflow:hidden}
+.hero-art .win{position:absolute;inset:14% 12% 34% 52%;background:linear-gradient(180deg,#FBF7F0,#E7DDD0);border:6px solid #CBBDA9}
+.hero-art .sofa{position:absolute;inset:auto 18% 12% 22%;height:26%;background:#9C8B75;border-radius:14px 14px 6px 6px;box-shadow:0 -10px 0 #857157 inset}
+.hero-art .lamp{position:absolute;inset:12% 8% auto auto;width:2px;height:34%;background:#8A7A64}
+.hero-art .lamp:after{content:"";position:absolute;bottom:-16px;left:-16px;width:34px;height:22px;background:#C9A227;border-radius:50% 50% 4px 4px}
+section{padding:clamp(2.6rem,6vw,4.6rem) 0}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1rem;margin-bottom:2.2rem}
+.head h2{font-size:clamp(1.8rem,4.2vw,2.6rem)}
+.head p{color:var(--muted);max-width:42ch;font-size:.95rem}
+.projects{border-top:1px solid var(--line)}
+.project{display:grid;gap:.6rem 1.4rem;padding:1.4rem 0;border-bottom:1px solid var(--line);align-items:baseline;grid-template-columns:auto 1fr;text-decoration:none}
+@media(min-width:760px){.project{grid-template-columns:60px 1.4fr 1fr auto;align-items:center}}
+.project .num{font-family:var(--f-display);font-size:1.1rem;color:var(--gold)}
+.project h3{font-size:1.2rem;font-weight:700}
+.project .meta{color:var(--muted);font-size:.88rem}
+.project .go{font-size:.85rem;color:var(--gold);justify-self:end}
+.project:hover h3{color:var(--gold)}
+.stats{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:2rem}
+.stat{background:var(--sand);border-radius:4px;padding:1.2rem}
+.stat b{display:block;font-family:var(--f-display);font-size:1.9rem;font-variant-numeric:tabular-nums}
+.stat span{font-size:.84rem;color:var(--muted)}
+.process{display:grid;gap:1.4rem;grid-template-columns:1fr;counter-reset:p}
+@media(min-width:820px){.process{grid-template-columns:repeat(4,1fr)}}
+.step{border-top:2px solid var(--ink);padding-top:1rem}
+.step b{font-size:.75rem;letter-spacing:.16em;color:var(--gold)}
+.step h3{font-size:1.08rem;margin:.5rem 0 .4rem}
+.step p{color:var(--muted);font-size:.88rem}
+.plans{display:grid;gap:1rem;grid-template-columns:1fr}
+@media(min-width:820px){.plans{grid-template-columns:repeat(3,1fr)}}
+.plan{border:1px solid var(--line);border-radius:6px;padding:1.6rem;background:#fff;display:flex;flex-direction:column;gap:.8rem}
+.plan.hl{background:var(--ink);color:#fff;border-color:var(--ink)}
+.plan.hl p,.plan.hl li{color:#CFC8BD}
+.plan h3{font-size:1.2rem}
+.plan .price{font-family:var(--f-display);font-size:1.7rem;font-variant-numeric:tabular-nums}
+.plan .price small{font-family:var(--f-body);font-size:.78rem;opacity:.7}
+.plan ul{margin:0;padding-inline-start:1.1rem;font-size:.9rem;color:var(--muted);display:grid;gap:.4rem}
+.plan .btn{margin-top:auto;width:100%}
+.plan.hl .btn{background:#fff;color:var(--ink)}
+.split{display:grid;gap:2rem}
+@media(min-width:900px){.split{grid-template-columns:1fr 1fr;gap:3.2rem;align-items:start}}
+.materials{display:grid;gap:.6rem;font-size:.92rem}
+.materials div{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px dashed var(--line);padding:.6rem 0}
+.materials span{color:var(--muted)}
+form.consult{background:#fff;border:1px solid var(--line);border-radius:6px;padding:clamp(1.2rem,4vw,2rem);display:grid;gap:.9rem}
+@media(min-width:700px){form.consult{grid-template-columns:1fr 1fr}}
+form.consult label{display:grid;gap:.35rem;font-size:.83rem;color:var(--muted)}
+form.consult input,form.consult select,form.consult textarea{font:inherit;font-size:16px;border:1px solid var(--line);border-radius:4px;padding:.7rem .85rem;min-height:48px;width:100%;background:#FCFBF8;color:var(--ink)}
+form.consult textarea{min-height:92px;resize:vertical}
+form.consult input:focus,form.consult select:focus,form.consult textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+form.consult .full{grid-column:1/-1}
+.hint{font-size:.8rem;color:var(--muted)}
+details{border-bottom:1px solid var(--line);padding:1rem 0}
+summary{cursor:pointer;font-weight:700;font-size:.98rem;list-style:none;display:flex;justify-content:space-between;gap:1rem;min-height:32px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--gold);font-size:1.2rem}
+details[open] summary:after{content:"–"}
+details p{color:var(--muted);font-size:.92rem;margin-top:.6rem;max-width:70ch}
+footer{padding:2.6rem 0;border-top:1px solid var(--line);color:var(--muted);font-size:.86rem}
+footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
+footer b{color:var(--ink)}
+.motion-ready [data-reveal]{opacity:0;transform:translateY(16px);transition:opacity .55s var(--ease),transform .55s var(--ease)}
+.motion-ready [data-reveal].in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.motion-ready [data-reveal]{opacity:1;transform:none;transition:none}}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 </style>
 </head>
 <body>
-<div class="hero">
-<div class="badge">تصميم</div>
-<h1>Lamsa Interior</h1>
-<p>تصميم داخلي مشاريع وتنفيذ</p>
-<div class="status"><span class="dot"></span> Coming Soon</div>
-</div>
+<a class="skip" href="#main">تجاوز إلى المحتوى</a>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#main">لمسة<small>INTERIOR DESIGN</small></a>
+    <nav aria-label="أقسام"><ul>
+      <li><a href="#projects">المشاريع</a></li>
+      <li><a href="#process">طريقة العمل</a></li>
+      <li><a href="#pricing">الأسعار</a></li>
+      <li><a href="#consult">استشارة</a></li>
+    </ul></nav>
+    <a class="talk" href="#consult">احجز استشارة</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">تصميم داخلي · القاهرة والجيزة</span>
+        <h1>بنصمّم على مقاس حياتك، مش على مقاس الكتالوج</h1>
+        <p>لمسة بتشتغل على شقق وفلل ومكاتب: تصميم كامل بمخططات ثلاثية الأبعاد، وجدول زمني مكتوب للتنفيذ، وقايمة خامات بأسعارها.</p>
+        <div class="row">
+          <a class="btn dark" href="#consult">احجز استشارة 30 دقيقة</a>
+          <a class="btn line" href="#pricing">شوف الأسعار بالمتر</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="win"></div><div class="lamp"></div><div class="sofa"></div></div>
+    </div>
+  </section>
+
+  <section id="projects" style="border-top:1px solid var(--line)">
+    <div class="wrap">
+      <div class="head" data-reveal>
+        <h2>مشاريع منفّذة</h2>
+        <p>كل مشروع بمساحته وميزانيته ومدة تنفيذه. الأسماء بموافقة العميل.</p>
+      </div>
+      <div class="projects">
+        <a class="project" href="#consult" data-reveal><span class="num">01</span><h3>شقة الزمالك</h3><span class="meta">180 م² · سكني · 4 غرف</span><span class="go">التفاصيل ←</span></a>
+        <a class="project" href="#consult" data-reveal><span class="num">02</span><h3>فيلا الشيخ زايد</h3><span class="meta">420 م² · سكني · دورين</span><span class="go">التفاصيل ←</span></a>
+        <a class="project" href="#consult" data-reveal><span class="num">03</span><h3>مكتب مصر الجديدة</h3><span class="meta">240 م² · إداري · 38 محطة عمل</span><span class="go">التفاصيل ←</span></a>
+        <a class="project" href="#consult" data-reveal><span class="num">04</span><h3>عيادة أسنان المعادي</h3><span class="meta">90 م² · طبي · 3 غرف كشف</span><span class="go">التفاصيل ←</span></a>
+        <a class="project" href="#consult" data-reveal><span class="num">05</span><h3>كافيه وسط البلد</h3><span class="meta">120 م² · تجاري · 46 مقعد</span><span class="go">التفاصيل ←</span></a>
+      </div>
+      <div class="stats">
+        <div class="stat" data-reveal><b>63</b><span>مشروع من 2017</span></div>
+        <div class="stat" data-reveal><b>11</b><span>أسبوع متوسط مدة التنفيذ</span></div>
+        <div class="stat" data-reveal><b>3D</b><span>مشاهد قبل التنفيذ لكل غرفة</span></div>
+        <div class="stat" data-reveal><b>5</b><span>سنوات ضمان على النجارة</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="process" style="background:var(--sand)">
+    <div class="wrap">
+      <div class="head" data-reveal><h2>من القياس للتسليم</h2><p>خمس مراحل، وكل مرحلة بتخلص بملف تسليم مكتوب.</p></div>
+      <div class="process">
+        <div class="step" data-reveal><b>01</b><h3>قياس وتعريف</h3><p>زيارة للمكان، قياس كامل، وقايمة احتياجاتك وميزانيتك.</p></div>
+        <div class="step" data-reveal><b>02</b><h3>كونسبت</h3><p>لوحة ألوان وخامات ومزاج عام، مع تعديل واحد مجاني.</p></div>
+        <div class="step" data-reveal><b>03</b><h3>مخططات 3D</h3><p>مشهد لكل غرفة + مخططات تنفيذ للمقاول.</p></div>
+        <div class="step" data-reveal><b>04</b><h3>تنفيذ وإشراف</h3><p>زيارة أسبوعية، وتقرير مصوّر للتقدم مع كل دفعة.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <div class="head" data-reveal><h2>الأسعار بالمتر</h2><p>سعر التصميم منفصل عن التنفيذ، عشان تعرف بتدفع في إيه.</p></div>
+      <div class="plans">
+        <article class="plan" data-reveal>
+          <h3>تصميم فقط</h3>
+          <div class="price">350 <small>ج.م / م²</small></div>
+          <ul><li>قياس ودراسة</li><li>مشهد 3D لكل غرفة</li><li>مخططات تنفيذ</li><li>قايمة خامات بأسعار</li></ul>
+          <a class="btn line" href="#consult">اطلب عرض</a>
+        </article>
+        <article class="plan hl" data-reveal>
+          <h3>تصميم + إشراف</h3>
+          <div class="price">550 <small>ج.م / م²</small></div>
+          <ul><li>كل اللي في «تصميم فقط»</li><li>زيارة أسبوعية للموقع</li><li>تقرير تقدّم مصوّر</li><li>متابعة الموردين</li></ul>
+          <a class="btn" href="#consult">الأكثر طلبًا</a>
+        </article>
+        <article class="plan" data-reveal>
+          <h3>تصميم + تنفيذ</h3>
+          <div class="price">من 4,500 <small>ج.م / م²</small></div>
+          <ul><li>تصميم وإشراف كامل</li><li>توريد خامات وأثاث</li><li>جدول زمني بغرامة تأخير</li><li>ضمان 5 سنوات نجارة</li></ul>
+          <a class="btn line" href="#consult">ناقش الميزانية</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div data-reveal>
+        <h2 style="font-size:clamp(1.7rem,4vw,2.3rem)">الخامات اللي بنشتغل بيها</h2>
+        <p style="color:var(--muted);margin-top:.9rem">مفيش خامة بتتدخل مشروع من غير ما تكون مكتوبة في العرض بسعرها ومصدرها.</p>
+        <div class="materials" style="margin-top:1.4rem">
+          <div><span>أرضيات</span><b>باركيه HDF 8 مم · بورسلين 60×120</b></div>
+          <div><span>حوائط</span><b>دهان بلاستيك مطفي · ورق جدران</b></div>
+          <div><span>مطابخ</span><b>أكريليك أو HPL · مفصلات بلوم</b></div>
+          <div><span>إضاءة</span><b>ليد مدمج 3000K · بروفايل ألومنيوم</b></div>
+          <div><span>أثاث</span><b>خشب زان أو MDF قشرة</b></div>
+        </div>
+      </div>
+      <div data-reveal style="background:var(--sand);border-radius:6px;padding:1.6rem">
+        <h3 style="font-size:1.2rem">قبل ما تحجز</h3>
+        <p style="color:var(--muted);font-size:.92rem;margin-top:.6rem">الاستشارة 30 دقيقة في مكتبنا في المعادي، وبتتخصم من قيمة التصميم لو اشتغلنا مع بعض.</p>
+        <p style="color:var(--muted);font-size:.92rem;margin-top:.8rem">هات معاك مساحة المكان، صورته، وميزانيتك التقريبية. من غير التلاتة، الاستشارة مش هتفيد.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="consult" style="background:var(--sand)">
+    <div class="wrap split">
+      <div data-reveal>
+        <h2 style="font-size:clamp(1.7rem,4vw,2.4rem)">احجز استشارة</h2>
+        <p style="color:var(--muted);margin-top:.9rem;font-size:.95rem">بنرد على كل طلب خلال يوم عمل، وبنحدد الميعاد في نفس الأسبوع.</p>
+        <p style="color:var(--muted);margin-top:1.2rem;font-size:.9rem">المكتب: المعادي · 0100 000 0000</p>
+      </div>
+      <form class="consult" data-reveal onsubmit="return send(event)">
+        <label>الاسم
+          <input type="text" name="name" placeholder="اسمك" required>
+        </label>
+        <label>الموبايل
+          <input type="tel" name="phone" inputmode="tel" placeholder="01xxxxxxxxx" required>
+        </label>
+        <label>نوع المكان
+          <select name="type"><option>شقة</option><option>فيلا</option><option>مكتب</option><option>عيادة</option><option>تجاري</option></select>
+        </label>
+        <label>المساحة (م²)
+          <input type="number" name="area" min="30" max="2000" placeholder="180" required>
+        </label>
+        <label class="full">المرحلة
+          <select name="stage"><option>لسه بفكر</option><option>عندي مكان ومحتاج تصميم</option><option>جاهز للتنفيذ</option></select>
+        </label>
+        <div class="full">
+          <button class="btn dark" type="submit">اطلب ميعاد</button>
+          <p class="hint" id="msg" aria-live="polite" style="margin-top:.6rem">هنكلمك لتأكيد الميعاد.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap" style="max-width:840px">
+      <div class="head" data-reveal><h2>أسئلة</h2></div>
+      <details data-reveal><summary>السعر شامل الأثاث؟</summary><p>في باقة «تصميم + تنفيذ» أيوه، الأثاث والتوريد جوه السعر. في باقتي التصميم، بنسلّم قايمة أثاث بميزانية تقديرية وبتشتريها بنفسك.</p></details>
+      <details data-reveal><summary>بتشتغلوا برة القاهرة؟</summary><p>أيوه، لكن زيارة القياس بتتكلف انتقال وسكن لو المكان بعيد أكتر من 120 كم.</p></details>
+      <details data-reveal><summary>مدة التنفيذ قد إيه؟</summary><p>شقة 150–200 م² بتاخد 10–14 أسبوع حسب النجارة والتوريد. المدة بتتكتب في العقد بغرامة تأخير.</p></details>
+      <details data-reveal><summary>أقدر أشتغل بمقاول بتاعي؟</summary><p>أيوه، بنسلّم مخططات ومتابعة إشراف فقط. بنرفض الإشراف لو المقاول مش ملتزم بالمخططات.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap row">
+    <div><b>لمسة</b> — تصميم داخلي · المعادي، القاهرة</div>
+    <div>نموذج توضيحي من Nexora · الأسعار والمشاريع للعرض فقط</div>
+  </div>
+</footer>
+
+<script>
+function send(e){
+  e.preventDefault();
+  var f=e.target, m=document.getElementById('msg');
+  var ph=f.elements['phone'].value.replace(/\s/g,'');
+  if(!/^01[0-9]{9}$/.test(ph)){ m.textContent='رقم الموبايل لازم 11 رقم ويبدأ بـ01.'; m.style.color='#B3402C'; return false; }
+  var btn=f.querySelector('button'); btn.disabled=true; btn.textContent='جاري الإرسال…';
+  m.style.color='#3F6B45';
+  m.textContent='وصلنا طلبك لمساحة '+f.elements['area'].value+' م². هنكلمك على '+ph+' خلال يوم عمل.';
+  setTimeout(function(){ btn.disabled=false; btn.textContent='اطلب ميعاد'; },1200);
+  return false;
+}
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce||!('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('motion-ready');
+  var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{rootMargin:'0px 0px -10% 0px',threshold:0});
+  document.querySelectorAll('[data-reveal]').forEach(function(el){io.observe(el);});
+})();
+</script>
 </body>
 </html>
