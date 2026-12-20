@@ -2,27 +2,295 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Freim Photo - demo</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freim — استوديو تصوير في القاهرة | أفراح، بورتريه، منتجات</title>
+<meta name="description" content="Freim استوديو تصوير: أفراح وبورتريه ومنتجات ومحتوى سوشيال. أسعار الباقات واضحة، وتسليم أول 10 صور في 48 ساعة.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230B0B0C'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%23F2EFE9' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23C9A227'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Inter',sans-serif;background:#0a0a0a;color:#e0e0e0;min-height:100vh;display:flex;align-items:center;justify-content:center}
-.hero{text-align:center;padding:60px 40px;max-width:650px}
-.badge{display:inline-block;padding:6px 18px;border-radius:20px;font-size:0.8em;font-weight:600;background:#fb923c22;color:#fb923c;border:1px solid #fb923c44;margin-bottom:28px}
-h1{font-size:2.4em;font-weight:700;color:#fff;margin-bottom:16px}
-p{color:#9a9a9a;font-size:1.1em;line-height:1.7;margin-bottom:40px}
-.status{display:inline-flex;align-items:center;gap:8px;padding:12px 28px;border-radius:12px;background:#1a1a1a;border:1px solid #2e2e2e;font-size:0.9em;color:#6b6b6b}
-.dot{width:8px;height:8px;border-radius:50%;background:#fbbf24;animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+:root{
+  --bg:#0B0B0C; --bg2:#121214; --line:#26262A; --text:#F2EFE9; --muted:#9A9A9F;
+  --gold:#C9A227; --f-display:'Readex Pro',sans-serif; --f-body:'IBM Plex Sans Arabic',sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--f-body);line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--f-display);line-height:1.12;margin:0;text-wrap:balance;letter-spacing:-.02em}
+p{margin:0;text-wrap:pretty}
+a{color:inherit;text-decoration:none}
+img,svg{max-width:100%;display:block}
+.wrap{width:min(100% - 2.2rem,1180px);margin-inline:auto}
+.skip{position:absolute;inset-inline-start:-9999px;background:var(--text);color:#000;padding:.7rem 1.1rem;z-index:99}
+.skip:focus{inset-inline-start:1rem}
+header{position:fixed;inset-inline:0;top:0;z-index:40;background:linear-gradient(180deg,rgba(11,11,12,.9),rgba(11,11,12,.35) 70%,transparent);padding-block:.9rem}
+.bar{display:flex;align-items:center;gap:1.4rem}
+.logo{font-family:var(--f-display);font-weight:600;font-size:1.2rem;letter-spacing:.06em}
+.logo span{color:var(--gold)}
+nav ul{display:none;gap:1.6rem;list-style:none;margin:0;padding:0;font-size:.9rem;color:var(--muted)}
+nav ul a:hover{color:var(--text)}
+.bar .book{margin-inline-start:auto;border:1px solid rgba(242,239,233,.35);border-radius:999px;padding:.5rem 1.1rem;font-size:.85rem;min-height:42px;display:inline-flex;align-items:center}
+.bar .book:hover{background:var(--text);color:#000}
+@media(min-width:880px){nav ul{display:flex}}
+.hero{min-height:100dvh;display:flex;align-items:flex-end;padding-block:7rem 3rem;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:
+  radial-gradient(90% 60% at 70% 15%,rgba(201,162,39,.16),transparent 60%),
+  radial-gradient(70% 50% at 15% 80%,rgba(255,255,255,.06),transparent 65%);}
+.hero .grain{position:absolute;inset:0;opacity:.35;background-image:repeating-conic-gradient(from 0deg at 50% 50%,#141416 0deg 2deg,#0B0B0C 2deg 4deg);mix-blend-mode:screen;opacity:.05}
+.hero-in{position:relative;display:grid;gap:2rem;align-items:end}
+@media(min-width:900px){.hero-in{grid-template-columns:1.25fr .75fr}}
+.eyebrow{font-size:.75rem;letter-spacing:.3em;color:var(--gold);margin-bottom:1.4rem}
+.hero h1{font-size:clamp(2.6rem,7.5vw,5.4rem);font-weight:600}
+.hero p{color:var(--muted);max-width:40ch;margin-top:1.3rem;font-size:1rem}
+.hero-side{display:grid;gap:1rem;font-size:.88rem;color:var(--muted)}
+.hero-side div{border-top:1px solid var(--line);padding-top:.8rem}
+.hero-side b{display:block;color:var(--text);font-weight:500;font-size:1rem;margin-bottom:.15rem}
+.scrollhint{margin-top:2.4rem;font-size:.78rem;color:var(--muted);display:inline-flex;gap:.5rem;align-items:center}
+.scrollhint i{width:26px;height:1px;background:var(--muted);display:inline-block}
+section{padding:clamp(3rem,7vw,5.5rem) 0;border-top:1px solid var(--line)}
+.sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:1rem;margin-bottom:2.2rem}
+.sec-head h2{font-size:clamp(1.7rem,4vw,2.6rem)}
+.sec-head p{color:var(--muted);font-size:.93rem;max-width:44ch}
+.gallery{display:grid;gap:.7rem;grid-template-columns:repeat(2,1fr)}
+@media(min-width:820px){.gallery{grid-template-columns:repeat(4,1fr);grid-auto-rows:150px}
+ .g1{grid-column:span 2;grid-row:span 2}.g2{grid-row:span 2}.g3{grid-column:span 2}}
+.shot{border-radius:6px;overflow:hidden;position:relative;background:#161618;min-height:180px;display:flex;align-items:flex-end;padding:.9rem}
+.shot span{position:relative;font-size:.78rem;color:rgba(255,255,255,.9);letter-spacing:.04em}
+.shot:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.65))}
+.packs{display:grid;gap:1rem;grid-template-columns:1fr}
+@media(min-width:820px){.packs{grid-template-columns:repeat(4,1fr)}}
+.pack{border:1px solid var(--line);border-radius:4px;padding:1.4rem;display:flex;flex-direction:column;gap:.8rem;background:var(--bg2)}
+.pack h3{font-size:1.05rem;font-weight:500}
+.pack .price{font-family:var(--f-display);font-size:1.6rem;font-variant-numeric:tabular-nums;color:var(--gold)}
+.pack p,.pack li{font-size:.86rem;color:var(--muted)}
+.pack ul{margin:0;padding-inline-start:1rem;display:grid;gap:.35rem}
+.pack a{margin-top:auto;font-size:.85rem;border-top:1px solid var(--line);padding-top:.8rem;min-height:44px;display:flex;align-items:center;justify-content:space-between}
+.pack a:after{content:"←";color:var(--gold)}
+.process{display:grid;gap:1.6rem;grid-template-columns:1fr}
+@media(min-width:820px){.process{grid-template-columns:repeat(4,1fr)}}
+.step{border-top:1px solid var(--line);padding-top:1rem}
+.step b{font-family:var(--f-display);color:var(--gold);font-size:.8rem;letter-spacing:.14em}
+.step h3{font-size:1.05rem;margin:.5rem 0 .35rem;font-weight:500}
+.step p{color:var(--muted);font-size:.87rem}
+.split{display:grid;gap:2rem}
+@media(min-width:900px){.split{grid-template-columns:1fr 1fr;gap:3rem}}
+.about-art{aspect-ratio:4/3;border-radius:6px;background:
+  linear-gradient(120deg,rgba(201,162,39,.18),transparent 55%),
+  repeating-linear-gradient(90deg,#17171a 0 1px,transparent 1px 26px),
+  #101012;border:1px solid var(--line);position:relative;overflow:hidden}
+.about-art:after{content:"";position:absolute;inset:18% 22% 18% 22%;border:1px solid rgba(242,239,233,.25);border-radius:50%}
+.about p{color:var(--muted);font-size:.95rem;margin-top:.9rem}
+.facts{display:grid;gap:.7rem;margin-top:1.4rem;font-size:.9rem}
+.facts div{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding-bottom:.5rem}
+.facts b{font-weight:500;color:var(--text)}
+form.book{display:grid;gap:.9rem;background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:clamp(1.2rem,4vw,2rem)}
+@media(min-width:700px){form.book{grid-template-columns:1fr 1fr}}
+form.book label{display:grid;gap:.35rem;font-size:.82rem;color:var(--muted)}
+form.book input,form.book select,form.book textarea{font:inherit;font-size:16px;background:#0E0E10;border:1px solid var(--line);color:var(--text);border-radius:4px;padding:.7rem .85rem;min-height:48px;width:100%}
+form.book textarea{min-height:96px;resize:vertical}
+form.book input:focus,form.book select:focus,form.book textarea:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+form.book .full{grid-column:1/-1}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:.8rem 1.6rem;border-radius:4px;background:var(--text);color:#0B0B0C;font-weight:600;font-size:.92rem;border:none;cursor:pointer;font-family:var(--f-body)}
+.hint{font-size:.8rem;color:var(--muted)}
+details{border-top:1px solid var(--line);padding:1rem 0}
+summary{cursor:pointer;font-weight:500;font-size:.98rem;list-style:none;display:flex;justify-content:space-between;gap:1rem;min-height:32px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--gold);font-size:1.2rem}
+details[open] summary:after{content:"–"}
+details p{color:var(--muted);font-size:.9rem;margin-top:.6rem;max-width:70ch}
+footer{padding:2.4rem 0;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
+footer b{color:var(--text)}
+.motion-ready [data-reveal]{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.motion-ready [data-reveal].in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.motion-ready [data-reveal]{opacity:1;transform:none;transition:none}}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 </style>
 </head>
 <body>
-<div class="hero">
-<div class="badge">تصوير</div>
-<h1>Freim Photo</h1>
-<p>استوديو تصوير حجز وباقات</p>
-<div class="status"><span class="dot"></span> Coming Soon</div>
-</div>
+<a class="skip" href="#main">تجاوز إلى المحتوى</a>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#main">FREIM<span>.</span></a>
+    <nav aria-label="أقسام"><ul>
+      <li><a href="#work">الشغل</a></li>
+      <li><a href="#packs">الباقات</a></li>
+      <li><a href="#process">طريقة العمل</a></li>
+      <li><a href="#about">الاستوديو</a></li>
+      <li><a href="#book">احجز</a></li>
+    </ul></nav>
+    <a class="book" href="#book">تحقق من التاريخ</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="grain" aria-hidden="true"></div>
+    <div class="wrap hero-in">
+      <div>
+        <div class="eyebrow">استوديو تصوير · القاهرة</div>
+        <h1>صور بتفضل معاك، مش بس تتنشر</h1>
+        <p>بنصوّر أفراح وبورتريه ومنتجات بإضاءة ثابتة وتعديل محدود. بتستلم أول 10 صور في 48 ساعة، والباقي في 10 أيام.</p>
+        <div class="scrollhint"><i></i> شوف الشغل</div>
+      </div>
+      <div class="hero-side">
+        <div><b>1,200+</b> جلسة مصوّرة من 2018</div>
+        <div><b>48 ساعة</b> لأول دفعة صور</div>
+        <div><b>المعادي</b> استوديو 80 م² + تصوير خارجي</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" style="border-top:none">
+    <div class="wrap">
+      <div class="sec-head" data-reveal><h2>مختارات</h2><p>أربع فئات، وكل جلسة ليها لون وإضاءة مختلفة.</p></div>
+      <div class="gallery">
+        <div class="shot g1" data-reveal style="background:linear-gradient(150deg,#3A2B1E,#120E0A)"><span>زفاف · قاعة المقطم</span></div>
+        <div class="shot g2" data-reveal style="background:linear-gradient(160deg,#1E2A33,#0A0F13)"><span>بورتريه · استوديو</span></div>
+        <div class="shot" data-reveal style="background:linear-gradient(140deg,#2C1F2B,#100A10)"><span>منتجات · عطور</span></div>
+        <div class="shot" data-reveal style="background:linear-gradient(140deg,#26302A,#0B100D)"><span>محتوى · كافيه</span></div>
+        <div class="shot g3" data-reveal style="background:linear-gradient(140deg,#332A1C,#0E0B07)"><span>عقد قران · المعادي</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="packs">
+    <div class="wrap">
+      <div class="sec-head" data-reveal><h2>الباقات</h2><p>السعر شامل التصوير والتعديل والتسليم أونلاين. التنقل والمواصلات حسب المكان.</p></div>
+      <div class="packs">
+        <article class="pack" data-reveal>
+          <h3>بورتريه</h3>
+          <div class="price">2,500 ج.م</div>
+          <p>ساعة في الاستوديو، لبسين، 8 صور معدّلة.</p>
+          <ul><li>خلفية بيضاء أو سوداء</li><li>تعديل لون وبشرة</li><li>تسليم في 5 أيام</li></ul>
+          <a href="#book">احجز جلسة</a>
+        </article>
+        <article class="pack" data-reveal>
+          <h3>زفاف / عقد قران</h3>
+          <div class="price">12,000 ج.م</div>
+          <p>6 ساعات تغطية، مصوّرين اتنين، 250 صورة معدّلة.</p>
+          <ul><li>تغطية التحضير والمراسم</li><li>ألبوم رقمي + 20 مطبوعة</li><li>تسليم في 10 أيام</li></ul>
+          <a href="#book">اسأل عن التاريخ</a>
+        </article>
+        <article class="pack" data-reveal>
+          <h3>منتجات</h3>
+          <div class="price">300 ج.م <span style="font-size:.8rem;color:var(--muted)">/ صورة</span></div>
+          <p>حد أدنى 10 صور. خلفية بيضاء أو ستايلايزد.</p>
+          <ul><li>مقاسات سوشيال ومتجر</li><li>تعديل خلفية وإزالة عيوب</li><li>تسليم في 3 أيام</li></ul>
+          <a href="#book">اطلب عرض</a>
+        </article>
+        <article class="pack" data-reveal>
+          <h3>محتوى شهري</h3>
+          <div class="price">6,500 ج.م</div>
+          <p>زيارة شهرية، 20 صورة + 6 فيديو قصير للمطاعم والكافيهات.</p>
+          <ul><li>تصوير في المكان</li><li>ريلز 15 ثانية</li><li>تسليم في 4 أيام</li></ul>
+          <a href="#book">احجز زيارة</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <div class="sec-head" data-reveal><h2>طريقة العمل</h2><p>أربع خطوات، وكل خطوة ليها ميعاد مكتوب.</p></div>
+      <div class="process">
+        <div class="step" data-reveal><b>01</b><h3>كول 15 دقيقة</h3><p>نتفق على الستايل والمكان واللبس، ومنحدد ميعاد.</p></div>
+        <div class="step" data-reveal><b>02</b><h3>التصوير</h3><p>الاستوديو مجهز بإضاءة ثابتة، ومفيش حد ساعة الجلسة.</p></div>
+        <div class="step" data-reveal><b>03</b><h3>الاختيار</h3><p>بتختار الصور اللي تتعدل من معرض أونلاين خاص بيك.</p></div>
+        <div class="step" data-reveal><b>04</b><h3>التسليم</h3><p>رابط تحميل بجودة عالية + نسخة مضغوطة للسوشيال.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap split">
+      <div class="about" data-reveal>
+        <h2 style="font-size:clamp(1.7rem,4vw,2.4rem)">الاستوديو</h2>
+        <p>80 متر في المعادي، سقف 3.5 متر، وإضاءة بروفوتو. بنصوّر أفراح ومنتجات لناس في القاهرة من 2018، وأغلب الشغل بييجي بترشيح من عميل سابق.</p>
+        <div class="facts">
+          <div><span>الكاميرا الأساسية</span><b>Sony A7 IV</b></div>
+          <div><span>العدسات</span><b>35mm · 50mm · 85mm</b></div>
+          <div><span>التعديل</span><b>Capture One + Photoshop</b></div>
+          <div><span>الأرشيف</span><b>نسخة احتياطية 12 شهر</b></div>
+        </div>
+      </div>
+      <div class="about-art" data-reveal aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section id="book">
+    <div class="wrap split">
+      <div data-reveal>
+        <h2 style="font-size:clamp(1.7rem,4vw,2.4rem)">احجز أو اسأل عن تاريخ</h2>
+        <p style="color:var(--muted);margin-top:.9rem;font-size:.95rem">بنرد على كل طلب في نفس اليوم. لو التاريخ مش متاح، بنقترح أقرب بديل.</p>
+        <p style="color:var(--muted);margin-top:1.2rem;font-size:.9rem">للحجز المستعجل: 0100 000 0000 (واتساب)</p>
+      </div>
+      <form class="book" data-reveal onsubmit="return send(event)">
+        <label>الاسم
+          <input type="text" name="name" placeholder="اسمك" required>
+        </label>
+        <label>الموبايل
+          <input type="tel" name="phone" inputmode="tel" placeholder="01xxxxxxxxx" required>
+        </label>
+        <label>نوع التصوير
+          <select name="type">
+            <option>بورتريه</option>
+            <option>زفاف / عقد قران</option>
+            <option>منتجات</option>
+            <option>محتوى شهري</option>
+          </select>
+        </label>
+        <label>التاريخ المطلوب
+          <input type="date" name="date" required>
+        </label>
+        <label class="full">تفاصيل
+          <textarea name="notes" placeholder="المكان، عدد الأشخاص، الستايل اللي بتحبه…"></textarea>
+        </label>
+        <div class="full">
+          <button class="btn" type="submit">ابعت الطلب</button>
+          <p class="hint" id="msg" aria-live="polite" style="margin-top:.6rem">هنرد بتأكيد التوفر في نفس اليوم.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap" style="max-width:820px">
+      <div class="sec-head" data-reveal><h2>أسئلة</h2></div>
+      <details data-reveal><summary>بتسلموا الصور الخام؟</summary><p>لأ. بنسلّم الصور المختارة بعد التعديل. الصور الخام بتتحفظ عندنا 12 شهر لو احتجت نسخة تانية.</p></details>
+      <details data-reveal><summary>بتصوّروا برة المعادي؟</summary><p>أيوه. القاهرة والجيزة بدون رسوم تنقل. المحافظات بتضاف مصاريف انتقال وسكن لو اليوم طويل.</p></details>
+      <details data-reveal><summary>ينفع نأجل الجلسة؟</summary><p>التأجيل مجاني قبل 72 ساعة. بعد كده بيتخصم 25% لو الميعاد ما اتعوّضش.</p></details>
+      <details data-reveal><summary>بتعدّلوا الصور كتير؟</summary><p>تعديل لون وإضاءة واختفاء عيوب بسيطة. مش بنغيّر شكل الوش — ده مكتوب في العقد.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap row">
+    <div><b>FREIM</b> · استوديو تصوير · المعادي، القاهرة</div>
+    <div>نموذج توضيحي من Nexora · الأرقام والباقات للعرض فقط</div>
+  </div>
+</footer>
+
+<script>
+function send(e){
+  e.preventDefault();
+  var f=e.target, m=document.getElementById('msg');
+  var phone=f.elements['phone'].value.replace(/\s/g,'');
+  if(!/^01[0-9]{9}$/.test(phone)){ m.textContent='رقم الموبايل لازم 11 رقم ويبدأ بـ01.'; m.style.color='#F0A19A'; return false; }
+  var btn=f.querySelector('button'); btn.disabled=true; btn.textContent='جاري الإرسال…';
+  m.style.color='#B9D3A8'; m.textContent='وصلنا طلبك. هنبعت تأكيد التوفر على '+phone+' النهاردة.';
+  setTimeout(function(){ btn.disabled=false; btn.textContent='ابعت الطلب'; },1200);
+  return false;
+}
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce||!('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('motion-ready');
+  var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{rootMargin:'0px 0px -10% 0px',threshold:0});
+  document.querySelectorAll('[data-reveal]').forEach(function(el){io.observe(el);});
+})();
+</script>
 </body>
 </html>
