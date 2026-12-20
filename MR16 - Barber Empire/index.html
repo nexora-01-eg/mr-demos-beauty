@@ -2,27 +2,339 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Barber Empire - demo</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barber Empire — حلاقة رجالية في 3 فروع بالقاهرة</title>
+<meta name="description" content="Barber Empire: حلاقة رجالية وتشطيب لحية في المعادي ومصر الجديدة والشيخ زايد. أسعار واضحة، مواعيد أونلاين، وحلاقين متخصصين.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230D0D0D'/%3E%3Cpath d='M18 18l28 28M46 18L18 46' stroke='%23E8A33D' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='18' cy='18' r='4' fill='%23F5F1EA'/%3E%3Ccircle cx='18' cy='46' r='4' fill='%23F5F1EA'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Inter',sans-serif;background:#0a0a0a;color:#e0e0e0;min-height:100vh;display:flex;align-items:center;justify-content:center}
-.hero{text-align:center;padding:60px 40px;max-width:650px}
-.badge{display:inline-block;padding:6px 18px;border-radius:20px;font-size:0.8em;font-weight:600;background:#f472b622;color:#f472b6;border:1px solid #f472b644;margin-bottom:28px}
-h1{font-size:2.4em;font-weight:700;color:#fff;margin-bottom:16px}
-p{color:#9a9a9a;font-size:1.1em;line-height:1.7;margin-bottom:40px}
-.status{display:inline-flex;align-items:center;gap:8px;padding:12px 28px;border-radius:12px;background:#1a1a1a;border:1px solid #2e2e2e;font-size:0.9em;color:#6b6b6b}
-.dot{width:8px;height:8px;border-radius:50%;background:#fbbf24;animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+:root{
+  --bg:#0D0D0D; --panel:#161616; --panel-2:#1E1E1E; --line:#2A2A2A;
+  --text:#F5F1EA; --muted:#9A948B; --amber:#E8A33D; --amber-deep:#B87A1F;
+  --f-display:'Readex Pro',sans-serif; --f-body:'Tajawal',sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1); --r:16px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--f-body);line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%;display:block}
+h1,h2,h3,h4{font-family:var(--f-display);line-height:1.15;margin:0;text-wrap:balance;letter-spacing:-.02em}
+p{margin:0;text-wrap:pretty}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(100% - 2.2rem,1160px);margin-inline:auto}
+.skip{position:absolute;inset-inline-start:-9999px;top:0;background:var(--amber);color:#141005;padding:.7rem 1.1rem;z-index:99;font-weight:700}
+.skip:focus{inset-inline-start:1rem}
+.top{position:sticky;top:0;z-index:50;background:rgba(13,13,13,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:1rem;min-height:66px}
+.logo{font-family:var(--f-display);font-weight:700;font-size:1.05rem;letter-spacing:.02em;display:flex;align-items:center;gap:.55rem}
+.logo .sq{width:30px;height:30px;border-radius:8px;background:var(--amber);color:#141005;display:grid;place-items:center;font-size:.95rem;font-weight:700}
+nav ul{display:none;list-style:none;gap:1.5rem;margin:0;padding:0;font-size:.94rem;color:var(--muted)}
+nav ul a:hover,nav ul a:focus-visible{color:var(--amber)}
+.bar .book{margin-inline-start:auto;background:var(--amber);color:#141005;font-weight:700;padding:.65rem 1.2rem;border-radius:10px;font-size:.9rem;min-height:44px;display:inline-flex;align-items:center}
+@media(min-width:900px){nav ul{display:flex}}
+.hero{position:relative;padding:clamp(3rem,8vw,6.5rem) 0 clamp(2.5rem,6vw,4rem);overflow:hidden}
+.hero:after{content:"";position:absolute;inset-inline-start:-10%;top:-20%;width:55%;height:120%;background:radial-gradient(circle,rgba(232,163,61,.16),transparent 62%);pointer-events:none}
+.hero-grid{display:grid;gap:2.5rem;align-items:center}
+@media(min-width:960px){.hero-grid{grid-template-columns:1.05fr .95fr;gap:3rem}}
+.tag{display:inline-flex;gap:.5rem;align-items:center;font-size:.8rem;color:var(--amber);border:1px solid rgba(232,163,61,.35);padding:.35rem .85rem;border-radius:999px;margin-bottom:1.4rem}
+.hero h1{font-size:clamp(2.6rem,7vw,4.6rem);font-weight:700}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero p.lead{color:var(--muted);font-size:clamp(1rem,2.2vw,1.15rem);max-width:42ch;margin-top:1.3rem}
+.actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;padding:.85rem 1.5rem;border-radius:12px;font-weight:700;font-size:.98rem;border:1px solid transparent;cursor:pointer}
+.btn.primary{background:var(--amber);color:#141005}
+.btn.ghost{border-color:var(--line);color:var(--text);background:transparent}
+.btn.ghost:hover{border-color:var(--amber);color:var(--amber)}
+.stats{display:flex;flex-wrap:wrap;gap:1.6rem;margin-top:2.4rem;font-size:.9rem;color:var(--muted)}
+.stats b{display:block;color:var(--text);font-family:var(--f-display);font-size:1.5rem;font-variant-numeric:tabular-nums}
+.hero-visual{position:relative;aspect-ratio:4/5;border-radius:22px;border:1px solid var(--line);background:
+  radial-gradient(circle at 30% 20%,rgba(232,163,61,.28),transparent 55%),
+  repeating-linear-gradient(135deg,#1a1a1a 0 14px,#151515 14px 28px);
+  display:grid;place-items:center;overflow:hidden}
+.hero-visual .poles{position:absolute;inset:auto 0 0 0;height:38%;background:repeating-linear-gradient(45deg,#E8A33D 0 12px,#F5F1EA 12px 24px,#B87A1F 24px 36px);opacity:.85}
+.hero-visual .plate{position:relative;background:rgba(13,13,13,.88);border:1px solid rgba(245,241,234,.16);border-radius:16px;padding:1.4rem 1.6rem;text-align:center;backdrop-filter:blur(4px)}
+.hero-visual .plate span{display:block;font-size:.72rem;letter-spacing:.22em;color:var(--amber)}
+.hero-visual .plate strong{font-family:var(--f-display);font-size:1.5rem;display:block;margin-top:.35rem}
+section{padding:clamp(2.8rem,6vw,4.8rem) 0;border-top:1px solid var(--line)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1rem;margin-bottom:2.2rem}
+.head h2{font-size:clamp(1.6rem,4vw,2.4rem)}
+.head p{color:var(--muted);font-size:.95rem;max-width:44ch}
+.branches{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.branch{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:1.4rem}
+.branch h3{font-size:1.15rem;margin-bottom:.5rem}
+.branch p{color:var(--muted);font-size:.9rem}
+.branch .open{display:inline-flex;align-items:center;gap:.4rem;margin-top:.9rem;font-size:.82rem;color:#8FCF8A}
+.branch .open i{width:7px;height:7px;border-radius:50%;background:#8FCF8A;display:inline-block}
+.branch .map{margin-top:1rem;font-size:.85rem;color:var(--amber);display:inline-block;min-height:32px}
+.price-wrap{display:grid;gap:1.2rem}
+@media(min-width:900px){.price-wrap{grid-template-columns:1.15fr .85fr}}
+.pricelist{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.prow{display:flex;justify-content:space-between;gap:1rem;padding:1rem 1.3rem;border-bottom:1px solid var(--line);font-size:.97rem}
+.prow:last-child{border-bottom:none}
+.prow .n{display:flex;flex-direction:column}
+.prow .n small{color:var(--muted);font-size:.8rem;margin-top:.15rem}
+.prow .v{font-variant-numeric:tabular-nums;color:var(--amber);font-weight:700;white-space:nowrap}
+.pack{background:linear-gradient(160deg,#221A0F,#141414);border:1px solid rgba(232,163,61,.35);border-radius:var(--r);padding:1.6rem;display:flex;flex-direction:column;justify-content:space-between;gap:1.2rem}
+.pack h3{font-size:1.25rem}
+.pack .big{font-family:var(--f-display);font-size:2.4rem;font-variant-numeric:tabular-nums;color:var(--amber)}
+.pack ul{margin:0;padding-inline-start:1.1rem;color:var(--muted);font-size:.92rem;display:grid;gap:.45rem}
+.barbers{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.barber{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:1.3rem;display:flex;gap:1rem;align-items:center}
+.barber .av{width:52px;height:52px;border-radius:50%;background:linear-gradient(140deg,#E8A33D,#7A4A10);display:grid;place-items:center;font-family:var(--f-display);font-weight:700;color:#141005;flex:none}
+.barber b{display:block;font-size:1rem}
+.barber span{font-size:.82rem;color:var(--muted)}
+.hours{display:grid;gap:.5rem;font-size:.95rem}
+.hours div{display:flex;justify-content:space-between;padding:.6rem 0;border-bottom:1px dashed var(--line)}
+.hours div:last-child{border:none}
+.hours .now{color:var(--amber);font-weight:700}
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1rem 1.2rem;margin-bottom:.7rem}
+details summary{cursor:pointer;font-weight:700;font-size:.98rem;list-style:none;display:flex;justify-content:space-between;gap:1rem;min-height:32px;align-items:center}
+details summary::-webkit-details-marker{display:none}
+details summary:after{content:"+";color:var(--amber);font-size:1.2rem}
+details[open] summary:after{content:"–"}
+details p{color:var(--muted);font-size:.92rem;margin-top:.7rem}
+.bookbar{background:linear-gradient(120deg,#E8A33D,#C4842A);color:#141005;border-radius:20px;padding:clamp(1.6rem,4vw,2.6rem);display:grid;gap:1.4rem}
+@media(min-width:820px){.bookbar{grid-template-columns:1.4fr auto;align-items:center}}
+.bookbar h2{font-size:clamp(1.5rem,3.4vw,2.1rem)}
+.bookbar p{font-size:.95rem;margin-top:.4rem;color:#3B2A0C}
+.bookbar .btn{background:#141005;color:var(--text);border-radius:12px}
+form.booking{display:grid;gap:.9rem;margin-top:1.4rem}
+@media(min-width:700px){form.booking{grid-template-columns:1fr 1fr}}
+form.booking label{font-size:.85rem;color:var(--muted);display:grid;gap:.35rem}
+form.booking input,form.booking select{font:inherit;font-size:16px;background:var(--panel-2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:.75rem .9rem;min-height:48px;width:100%}
+form.booking input:focus,form.booking select:focus{outline:2px solid var(--amber);outline-offset:1px;border-color:var(--amber)}
+form.booking .full{grid-column:1/-1}
+form.booking .hint{font-size:.8rem;color:var(--muted)}
+form.booking button{grid-column:1/-1;justify-self:start}
+footer{padding:2.6rem 0;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}
+footer .row{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between}
+footer b{color:var(--text)}
+.motion-ready [data-reveal]{opacity:0;transform:translateY(16px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.motion-ready [data-reveal].in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.motion-ready [data-reveal]{opacity:1;transform:none;transition:none}}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 </style>
 </head>
 <body>
-<div class="hero">
-<div class="badge">صالون</div>
-<h1>Barber Empire</h1>
-<p>إمبراطورية الحلاقة فروع وموظفين</p>
-<div class="status"><span class="dot"></span> Coming Soon</div>
-</div>
+<a class="skip" href="#main">تجاوز إلى المحتوى</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="logo" href="#main"><span class="sq">BE</span> Barber Empire</a>
+    <nav aria-label="أقسام الموقع">
+      <ul>
+        <li><a href="#branches">الفروع</a></li>
+        <li><a href="#prices">الأسعار</a></li>
+        <li><a href="#team">الحلاقين</a></li>
+        <li><a href="#faq">أسئلة</a></li>
+      </ul>
+    </nav>
+    <a class="book" href="#book">احجز ميعاد</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" style="border-top:none">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="tag">٣ فروع · المعادي · مصر الجديدة · الشيخ زايد</span>
+        <h1>حلاقة بتفاصيل <em>محسوبة</em>، وميعاد بيحترم وقتك</h1>
+        <p class="lead">بنشتغل بميعاد محدد لكل عميل، مش طابور. اختار الحلاق والخدمة، وشوف السعر قبل ما تيجي.</p>
+        <div class="actions">
+          <a class="btn primary" href="#book">احجز في دقيقة</a>
+          <a class="btn ghost" href="#prices">شوف الأسعار</a>
+        </div>
+        <div class="stats">
+          <div><b>٤٥</b> دقيقة للميعاد الكامل</div>
+          <div><b>٧ أيام</b> من 11 ص لـ 12 م</div>
+          <div><b>٣</b> فروع بمواعيد موحدة</div>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="plate"><span>EMPIRE STANDARD</span><strong>قصّة · لحية · تشطيب</strong></div>
+        <div class="poles"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="branches">
+    <div class="wrap">
+      <div class="head" data-reveal>
+        <h2>اختار أقرب فرع</h2>
+        <p>نفس الأسعار ونفس مستوى الشغل في التلاتة. الفرق في فريق الحلاقة والمواعيد المتاحة.</p>
+      </div>
+      <div class="branches">
+        <article class="branch" data-reveal>
+          <h3>المعادي — شارع 9</h3>
+          <p>الدور الأرضي، قبل شارع 233 ب٥٠ متر. فيه باركينج أمام الفرع.</p>
+          <span class="open"><i></i> مفتوح الآن</span>
+          <a class="map" href="#book">احجز في فرع المعادي</a>
+        </article>
+        <article class="branch" data-reveal>
+          <h3>مصر الجديدة — الحجاز</h3>
+          <p>برج الحجاز، الدور الأول. مخصص للحلاقة والتشطيب فقط، بدون خدمات نسائية.</p>
+          <span class="open"><i></i> مفتوح الآن</span>
+          <a class="map" href="#book">احجز في فرع مصر الجديدة</a>
+        </article>
+        <article class="branch" data-reveal>
+          <h3>الشيخ زايد — هايبر وان</h3>
+          <p>داخل مول هايبر وان، بوابة ٣. آخِر ميعاد ١١:١٥ بالليل.</p>
+          <span class="open"><i></i> مفتوح الآن</span>
+          <a class="map" href="#book">احجز في فرع زايد</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="prices">
+    <div class="wrap">
+      <div class="head" data-reveal>
+        <h2>أسعار ثابتة، مكتوبة قبل الدخول</h2>
+        <p>السعر النهائي شامل الضريبة. أي إضافة بتحصل قبل ما نقعد على الكرسي، مش بعده.</p>
+      </div>
+      <div class="price-wrap">
+        <div class="pricelist" data-reveal>
+          <div class="prow"><span class="n">قصّة شعر كاملة<small>غسيل + قص + سيشوار</small></span><span class="v">180 ج.م</span></div>
+          <div class="prow"><span class="n">قصّة ماكينة<small>درجات ونهايات</small></span><span class="v">110 ج.م</span></div>
+          <div class="prow"><span class="n">تشطيب لحية<small>موس + كمادات ساخنة</small></span><span class="v">90 ج.م</span></div>
+          <div class="prow"><span class="n">قصّة + لحية<small>الباقة الأكثر طلبًا</small></span><span class="v">240 ج.م</span></div>
+          <div class="prow"><span class="n">تنظيف وجه<small>ماسك فحم + تونر</small></span><span class="v">130 ج.م</span></div>
+          <div class="prow"><span class="n">حلاقة بالموس<small>بالكامل، مع كمادة</small></span><span class="v">150 ج.م</span></div>
+          <div class="prow"><span class="n">قصّة أطفال (أقل من 10)<small>مع لعب أو فيديو</small></span><span class="v">100 ج.م</span></div>
+        </div>
+        <aside class="pack" data-reveal>
+          <div>
+            <h3>باقة ٤ زيارات</h3>
+            <p style="color:var(--muted);font-size:.92rem;margin-top:.5rem">قصّة + لحية، تُستخدم خلال شهرين من تاريخ الشراء.</p>
+            <div class="big">820 ج.م</div>
+            <p style="font-size:.85rem;color:var(--muted)">توفير 140 ج.م مقارنة بالسعر الفردي</p>
+          </div>
+          <ul>
+            <li>تُستخدم في أي فرع</li>
+            <li>قابلة للنقل لشخص تاني</li>
+            <li>الحجز بنفس طريقة الميعاد العادي</li>
+          </ul>
+          <a class="btn primary" href="#book">اشتري الباقة</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="team">
+    <div class="wrap">
+      <div class="head" data-reveal>
+        <h2>الفريق</h2>
+        <p>كل حلاق بيشتغل بمقصه وأدواته. تقدر تحجز مع شخص معين بالاسم.</p>
+      </div>
+      <div class="barbers">
+        <div class="barber" data-reveal><div class="av">أش</div><div><b>أحمد شعبان</b><span>قصّات كلاسيك + حلاقة موس · المعادي</span></div></div>
+        <div class="barber" data-reveal><div class="av">مح</div><div><b>محمود فتحي</b><span>فيد وتدرّج · مصر الجديدة</span></div></div>
+        <div class="barber" data-reveal><div class="av">كر</div><div><b>كريم السيد</b><span>لحية وتشطيب · الشيخ زايد</span></div></div>
+        <div class="barber" data-reveal><div class="av">يو</div><div><b>يوسف عادل</b><span>قصّات أطفال · المعادي</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="book">
+    <div class="wrap">
+      <div class="bookbar" data-reveal>
+        <div>
+          <h2>احجز ميعادك في دقيقة</h2>
+          <p>اختار الفرع والخدمة، وهنبعتلك تأكيد على واتساب برقم الميعاد.</p>
+        </div>
+        <div>
+          <p style="font-weight:700;font-size:1.05rem">أو كلّمنا: 0100 000 0000</p>
+          <p style="font-size:.85rem">الرد من 11 ص لـ 10 م</p>
+        </div>
+      </div>
+      <form class="booking" data-reveal onsubmit="return fakeSubmit(event)">
+        <label>الاسم
+          <input type="text" name="name" placeholder="اسمك زي ما تحب نناديك بيه" required>
+        </label>
+        <label>الموبايل
+          <input type="tel" name="phone" inputmode="tel" placeholder="01xxxxxxxxx" pattern="01[0-9]{9}" required>
+        </label>
+        <label>الفرع
+          <select name="branch">
+            <option>المعادي — شارع 9</option>
+            <option>مصر الجديدة — الحجاز</option>
+            <option>الشيخ زايد — هايبر وان</option>
+          </select>
+        </label>
+        <label>الخدمة
+          <select name="service">
+            <option>قصّة شعر كاملة — 180 ج.م</option>
+            <option>قصّة ماكينة — 110 ج.م</option>
+            <option>تشطيب لحية — 90 ج.م</option>
+            <option>قصّة + لحية — 240 ج.م</option>
+          </select>
+        </label>
+        <label class="full">اليوم
+          <input type="date" name="date" required>
+        </label>
+        <div class="full">
+          <button class="btn primary" type="submit">تأكيد الحجز</button>
+          <p class="hint" id="formmsg" aria-live="polite" style="margin-top:.6rem">الحجز بيتم تأكيده على واتساب خلال دقايق.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap" style="display:grid;gap:2rem">
+      <div class="head" data-reveal><h2>مواعيد العمل</h2><p>نفس المواعيد في الفروع التلاتة.</p></div>
+      <div class="hours" data-reveal>
+        <div><span>السبت — الخميس</span><span class="now">11:00 ص — 12:00 م</span></div>
+        <div><span>الجمعة</span><span>2:00 م — 12:00 م</span></div>
+        <div><span>آخِر ميعاد</span><span>11:15 م</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="head" data-reveal><h2>أسئلة بتتكرر</h2></div>
+      <details data-reveal><summary>أقدر أغير الميعاد؟</summary><p>أيوه، قبل الميعاد بـ٣ ساعات على الأقل من نفس رسالة الواتساب. التغيير مجاني مرة واحدة.</p></details>
+      <details data-reveal><summary>لو اتأخرت؟</summary><p>بنستناك ١٠ دقايق. بعد كده الميعاد بيتفتح للي بعده، وتقدر تحجز تاني في نفس اليوم لو فيه فاضي.</p></details>
+      <details data-reveal><summary>الدفع إيه؟</summary><p>كاش أو إنستاباي في الفرع. الباقات بتتدفع كاش أو تحويل، ومفيش دفع أونلاين.</p></details>
+      <details data-reveal><summary>بتشتغلوا على شعر طويل؟</summary><p>أيوه، أحمد شعبان متخصص في القصّات الطويلة والطبقات. احجز معاه بالاسم.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap row">
+    <div><b>Barber Empire</b> · المعادي · مصر الجديدة · الشيخ زايد</div>
+    <div>نموذج توضيحي من Nexora · الأرقام والعناوين للعرض فقط</div>
+  </div>
+</footer>
+
+<script>
+function fakeSubmit(e){
+  e.preventDefault();
+  var f=e.target, msg=document.getElementById('formmsg');
+  var name=f.elements['name'].value.trim(), phone=f.elements['phone'].value.trim();
+  if(!/^01[0-9]{9}$/.test(phone)){
+    msg.textContent='رقم الموبايل لازم يكون 11 رقم ويبدأ بـ01.';
+    msg.style.color='#F0A19A';
+    f.elements['phone'].setAttribute('aria-invalid','true');
+    return false;
+  }
+  f.elements['phone'].removeAttribute('aria-invalid');
+  var btn=f.querySelector('button');
+  btn.disabled=true; btn.textContent='جاري التأكيد…';
+  msg.style.color='';
+  msg.textContent='تم استلام الحجز يا '+name+'. هنبعت التأكيد على '+phone+' خلال دقايق.';
+  setTimeout(function(){ btn.disabled=false; btn.textContent='تأكيد الحجز'; },1400);
+  return false;
+}
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce||!('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('motion-ready');
+  var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{rootMargin:'0px 0px -12% 0px',threshold:0});
+  document.querySelectorAll('[data-reveal]').forEach(function(el){io.observe(el);});
+})();
+</script>
 </body>
 </html>
