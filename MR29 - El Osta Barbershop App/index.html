@@ -2,27 +2,288 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>El Osta Barber - demo</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الأسطى — تطبيق حجز الحلاقة والطابور اللايف</title>
+<meta name="description" content="الأسطى: احجز حلاقك، شوف طابور الفرع لايف، وكسب نقاط مع كل زيارة. تطبيق مجاني للحلاقين والعملاء.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F3D2E'/%3E%3Cpath d='M22 20v24M42 20v24' stroke='%23D8A24A' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M22 32h20' stroke='%23FAF7F2' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Inter',sans-serif;background:#0a0a0a;color:#e0e0e0;min-height:100vh;display:flex;align-items:center;justify-content:center}
-.hero{text-align:center;padding:60px 40px;max-width:650px}
-.badge{display:inline-block;padding:6px 18px;border-radius:20px;font-size:0.8em;font-weight:600;background:#f472b622;color:#f472b6;border:1px solid #f472b644;margin-bottom:28px}
-h1{font-size:2.4em;font-weight:700;color:#fff;margin-bottom:16px}
-p{color:#9a9a9a;font-size:1.1em;line-height:1.7;margin-bottom:40px}
-.status{display:inline-flex;align-items:center;gap:8px;padding:12px 28px;border-radius:12px;background:#1a1a1a;border:1px solid #2e2e2e;font-size:0.9em;color:#6b6b6b}
-.dot{width:8px;height:8px;border-radius:50%;background:#fbbf24;animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+:root{
+  --bg:#FAF7F2; --ink:#12211B; --muted:#6B7B73; --green:#0F3D2E; --green-2:#17553F;
+  --gold:#D8A24A; --card:#FFFFFF; --line:#E4DED3; --soft:#F1EBE0;
+  --f-display:'Baloo Bhaijaan 2',sans-serif; --f-body:'Almarai',sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1); --r:20px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--f-display);line-height:1.2;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+a{color:inherit;text-decoration:none}
+img,svg{max-width:100%;display:block}
+.wrap{width:min(100% - 2.2rem,1120px);margin-inline:auto}
+.skip{position:absolute;inset-inline-start:-9999px;background:var(--green);color:#fff;padding:.7rem 1.1rem;z-index:99}
+.skip:focus{inset-inline-start:1rem}
+header{position:sticky;top:0;z-index:40;background:rgba(250,247,242,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:1.2rem;min-height:66px}
+.logo{display:flex;align-items:center;gap:.55rem;font-family:var(--f-display);font-weight:800;font-size:1.15rem}
+.logo i{width:34px;height:34px;border-radius:10px;background:var(--green);display:grid;place-items:center;color:var(--gold);font-style:normal;font-size:1rem}
+nav ul{display:none;gap:1.4rem;list-style:none;margin:0;padding:0;font-size:.95rem;color:var(--muted)}
+nav ul a:hover{color:var(--green)}
+.bar .dl{margin-inline-start:auto;background:var(--green);color:#fff;font-weight:700;font-size:.9rem;padding:.6rem 1.15rem;border-radius:12px;min-height:44px;display:inline-flex;align-items:center}
+@media(min-width:880px){nav ul{display:flex}}
+.hero{padding:clamp(2.5rem,7vw,5rem) 0 3rem;position:relative}
+.hero-grid{display:grid;gap:2.5rem;align-items:center}
+@media(min-width:940px){.hero-grid{grid-template-columns:1fr 420px;gap:3rem}}
+.pill{display:inline-flex;gap:.45rem;align-items:center;background:var(--soft);color:var(--green);font-size:.82rem;font-weight:700;padding:.4rem .9rem;border-radius:999px;margin-bottom:1.3rem}
+.hero h1{font-size:clamp(2.3rem,6vw,3.8rem);font-weight:800}
+.hero h1 span{color:var(--green);position:relative}
+.hero p.lead{color:var(--muted);font-size:clamp(1rem,2vw,1.1rem);max-width:44ch;margin-top:1.1rem}
+.cta-row{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.8rem;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:50px;padding:.8rem 1.5rem;border-radius:14px;font-weight:700;font-size:.98rem;border:1px solid transparent;cursor:pointer;font-family:var(--f-body)}
+.btn.primary{background:var(--green);color:#fff}
+.btn.primary:hover{background:var(--green-2)}
+.btn.line{border-color:var(--line);background:#fff;color:var(--ink)}
+.rating{display:flex;align-items:center;gap:.5rem;font-size:.88rem;color:var(--muted)}
+.rating b{color:var(--ink)}
+.stars{color:var(--gold);letter-spacing:.1em}
+.phone{width:min(100%,360px);margin-inline:auto;background:var(--green);border-radius:36px;padding:12px;box-shadow:0 30px 60px rgba(15,61,46,.25);position:relative}
+.screen{background:var(--bg);border-radius:26px;overflow:hidden}
+.scr-top{background:var(--green);color:#fff;padding:1.1rem 1.1rem 1.4rem;border-radius:0 0 20px 20px}
+.scr-top .sm{font-size:.72rem;opacity:.75}
+.scr-top h4{margin:.25rem 0 0;font-family:var(--f-display);font-size:1.1rem}
+.scr-top .q{display:flex;justify-content:space-between;align-items:center;margin-top:.9rem;background:rgba(255,255,255,.12);border-radius:14px;padding:.7rem .9rem}
+.scr-top .q b{font-family:var(--f-display);font-size:1.5rem;font-variant-numeric:tabular-nums}
+.scr-top .q span{font-size:.75rem;opacity:.85}
+.scr-body{padding:1rem;display:grid;gap:.6rem}
+.slot{background:#fff;border:1px solid var(--line);border-radius:14px;padding:.7rem .9rem;display:flex;align-items:center;justify-content:space-between;font-size:.86rem}
+.slot .who{display:flex;align-items:center;gap:.6rem}
+.slot .av{width:32px;height:32px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:.8rem;font-weight:700;color:var(--green)}
+.slot time{font-variant-numeric:tabular-nums;color:var(--green);font-weight:700}
+.slot.on{border-color:var(--green);box-shadow:0 0 0 2px rgba(15,61,46,.08)}
+.tabbar{display:flex;justify-content:space-around;padding:.7rem;border-top:1px solid var(--line);background:#fff;font-size:.68rem;color:var(--muted)}
+.tabbar span{display:grid;justify-items:center;gap:.2rem}
+.tabbar span.on{color:var(--green);font-weight:700}
+section{padding:clamp(2.6rem,6vw,4.5rem) 0}
+.head{text-align:center;max-width:640px;margin:0 auto 2.4rem}
+.head h2{font-size:clamp(1.7rem,4vw,2.5rem)}
+.head p{color:var(--muted);margin-top:.7rem;font-size:.98rem}
+.bento{display:grid;gap:1rem;grid-template-columns:1fr}
+@media(min-width:760px){.bento{grid-template-columns:repeat(3,1fr)}}
+.feature{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.5rem}
+.feature.wide{grid-column:span 1}
+@media(min-width:760px){.feature.wide{grid-column:span 2}}
+.feature h3{font-size:1.15rem;margin-bottom:.5rem}
+.feature p{color:var(--muted);font-size:.93rem}
+.ic{width:44px;height:44px;border-radius:12px;background:var(--soft);color:var(--green);display:grid;place-items:center;margin-bottom:.9rem;font-size:1.1rem;font-weight:700}
+.queue-demo{margin-top:1.2rem;background:var(--soft);border-radius:14px;padding:1rem;display:grid;gap:.5rem}
+.qrow{display:flex;align-items:center;gap:.7rem;font-size:.86rem;background:#fff;border-radius:10px;padding:.55rem .8rem}
+.qrow .num{width:24px;height:24px;border-radius:7px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:.75rem;font-variant-numeric:tabular-nums;flex:none}
+.qrow.now{outline:2px solid var(--gold)}
+.steps{display:grid;gap:1.2rem;grid-template-columns:1fr;counter-reset:s}
+@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:1.5rem;position:relative}
+.step:before{counter-increment:s;content:counter(s);font-family:var(--f-display);font-size:2.2rem;color:var(--gold);font-weight:800;line-height:1}
+.step h3{font-size:1.08rem;margin:.7rem 0 .4rem}
+.step p{color:var(--muted);font-size:.92rem}
+.plans{display:grid;gap:1rem;grid-template-columns:1fr}
+@media(min-width:820px){.plans{grid-template-columns:repeat(3,1fr)}}
+.plan{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:1.6rem;display:flex;flex-direction:column;gap:.9rem}
+.plan.hl{background:var(--green);color:#fff;border-color:var(--green)}
+.plan.hl p,.plan.hl li{color:rgba(255,255,255,.82)}
+.plan h3{font-size:1.15rem}
+.plan .price{font-family:var(--f-display);font-size:2rem;font-variant-numeric:tabular-nums}
+.plan .price small{font-family:var(--f-body);font-size:.8rem;font-weight:400;opacity:.75}
+.plan ul{margin:0;padding-inline-start:1.1rem;font-size:.9rem;color:var(--muted);display:grid;gap:.45rem}
+.plan .btn{width:100%;margin-top:auto}
+.faq{max-width:760px;margin-inline:auto}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1rem 1.2rem;margin-bottom:.7rem}
+summary{cursor:pointer;font-weight:700;font-size:.97rem;list-style:none;display:flex;justify-content:space-between;gap:1rem;min-height:32px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--green);font-size:1.2rem}
+details[open] summary:after{content:"–"}
+details p{color:var(--muted);font-size:.92rem;margin-top:.6rem}
+.download{background:var(--green);color:#fff;border-radius:26px;padding:clamp(1.8rem,5vw,3rem);display:grid;gap:1.5rem;align-items:center}
+@media(min-width:820px){.download{grid-template-columns:1.3fr auto}}
+.download h2{font-size:clamp(1.6rem,4vw,2.3rem)}
+.download p{color:rgba(255,255,255,.78);margin-top:.6rem;font-size:.95rem}
+.store{display:flex;gap:.7rem;flex-wrap:wrap}
+.store a{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);border-radius:14px;padding:.7rem 1.1rem;min-height:48px;display:inline-flex;align-items:center;gap:.5rem;font-size:.88rem;font-weight:700}
+footer{padding:2.4rem 0;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}
+footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
+footer b{color:var(--ink)}
+.motion-ready [data-reveal]{opacity:0;transform:translateY(16px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.motion-ready [data-reveal].in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.motion-ready [data-reveal]{opacity:1;transform:none;transition:none}}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px}
 </style>
 </head>
 <body>
-<div class="hero">
-<div class="badge">صالون</div>
-<h1>El Osta Barber</h1>
-<p>صالون الأسطى حجز وخدمات</p>
-<div class="status"><span class="dot"></span> Coming Soon</div>
-</div>
+<a class="skip" href="#main">تجاوز إلى المحتوى</a>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#main"><i>أ</i> الأسطى</a>
+    <nav aria-label="أقسام"><ul>
+      <li><a href="#features">المميزات</a></li>
+      <li><a href="#how">إزاي بيشتغل</a></li>
+      <li><a href="#plans">الأسعار</a></li>
+      <li><a href="#faq">أسئلة</a></li>
+    </ul></nav>
+    <a class="dl" href="#download">حمّل التطبيق</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="pill">مجاني للعميل · نسخة تجريبية 30 يوم للحلاق</span>
+        <h1>ميعادك محجوز، <span>ودورك معروف</span> قبل ما تخرج من البيت</h1>
+        <p class="lead">الأسطى بيعرض لك طابور الفرع لحظة بلحظة، فتعرف امتى تتحرك بدل ما تقعد تستنى على الكرسي.</p>
+        <div class="cta-row">
+          <a class="btn primary" href="#download">جرّب التطبيق</a>
+          <a class="btn line" href="#how">شوف إزاي بيشتغل</a>
+        </div>
+        <div class="rating" style="margin-top:1.4rem">
+          <span class="stars" aria-hidden="true">★★★★☆</span>
+          <span><b>4.6</b> من 218 تقييم على المتجر</span>
+        </div>
+      </div>
+      <div class="phone" aria-hidden="true">
+        <div class="screen">
+          <div class="scr-top">
+            <div class="sm">الأسطى · فرع المعادي</div>
+            <h4>أهلًا يا محمد 👋</h4>
+            <div class="q"><div><span>دورك في الطابور</span><b style="display:block">3</b></div><div style="text-align:left"><span>الوقت المتوقع</span><b style="display:block;font-size:1rem">12:40 م</b></div></div>
+          </div>
+          <div class="scr-body">
+            <div class="slot on"><div class="who"><span class="av">أش</span><div><div style="font-weight:700">أحمد شعبان</div><div style="font-size:.75rem;color:#6B7B73">قصّة + لحية</div></div></div><time>12:40</time></div>
+            <div class="slot"><div class="who"><span class="av">مح</span><div><div style="font-weight:700">محمود فتحي</div><div style="font-size:.75rem;color:#6B7B73">متاح 1:15</div></div></div><time>1:15</time></div>
+            <div class="slot"><div class="who"><span class="av">كر</span><div><div style="font-weight:700">كريم السيد</div><div style="font-size:.75rem;color:#6B7B73">متاح 1:40</div></div></div><time>1:40</time></div>
+          </div>
+          <div class="tabbar"><span class="on">⌂<br>الرئيسية</span><span>◷<br>مواعيدي</span><span>★<br>نقاطي</span><span>☰<br>حسابي</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" style="background:#fff;border-block:1px solid var(--line)">
+    <div class="wrap">
+      <div class="head" data-reveal><h2>كل حاجة بتحصل في الفرع، بقت على الشاشة</h2><p>التطبيق بيوصل العميل بالحلاق قبل ما يتحرك من مكانه.</p></div>
+      <div class="bento">
+        <article class="feature wide" data-reveal>
+          <div class="ic">◷</div>
+          <h3>طابور لايف لكل حلاق</h3>
+          <p>الحلاق بيدوس «بدأت» مع كل عميل، والطابور بيتحدّث للكل في نفس اللحظة. مفيش رقم ثابت بيوقف.</p>
+          <div class="queue-demo">
+            <div class="qrow now"><span class="num">1</span> محمد ع. — جوه دلوقتي</div>
+            <div class="qrow"><span class="num">2</span> سيد ح. — بعد 15 دقيقة</div>
+            <div class="qrow"><span class="num">3</span> أنت</div>
+          </div>
+        </article>
+        <article class="feature" data-reveal>
+          <div class="ic">★</div>
+          <h3>نقاط مع كل زيارة</h3>
+          <p>كل 100 جنيه = 10 نقاط. الـ100 نقطة بتتحول لخصم 50 جنيه على أي خدمة.</p>
+        </article>
+        <article class="feature" data-reveal>
+          <div class="ic">✂</div>
+          <h3>احجز بالاسم</h3>
+          <p>اختار الحلاق اللي متعوّد عليه، وشوف سعره ووقت فراغه قبل الحجز.</p>
+        </article>
+        <article class="feature" data-reveal>
+          <div class="ic">↺</div>
+          <h3>تأكيد وتغيير في ثانية</h3>
+          <p>تأكيد فوري، وتغيير الميعاد من غير مكالمة، مع تنبيه قبل الميعاد بنص ساعة.</p>
+        </article>
+        <article class="feature wide" data-reveal>
+          <div class="ic">◫</div>
+          <h3>لوحة للحلاق: مين جاي النهاردة</h3>
+          <p>الحلاق بيشوف يومه كامل، بيدوّن الخدمة والسعر، والتطبيق يحسب إيراد اليوم ونسبة كل خدمة.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="head" data-reveal><h2>ثلاث خطوات</h2><p>من غير تسجيل طويل ولا تأكيد بالإيميل.</p></div>
+      <div class="steps">
+        <div class="step" data-reveal><h3>افتح واختار الفرع</h3><p>التطبيق بيعرض أقرب فرع لك والطابور الحالي لكل حلاق فيه.</p></div>
+        <div class="step" data-reveal><h3>احجز ميعادك</h3><p>اختار الخدمة والحلاق والوقت. التأكيد بيوصلك في التطبيق وواتساب.</p></div>
+        <div class="step" data-reveal><h3>تعالى في ميعادك</h3><p>بتدخل على طول. لو اتأخرت، التطبيق بيعرض عليك أقرب ميعاد بديل.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="plans" style="background:#fff;border-block:1px solid var(--line)">
+    <div class="wrap">
+      <div class="head" data-reveal><h2>للعميل مجاني · للحلاق باشتراك</h2><p>الحلاق بيجرّب 30 يوم كامل بكل المميزات، وبعدها يختار.</p></div>
+      <div class="plans">
+        <article class="plan" data-reveal>
+          <h3>عميل</h3>
+          <div class="price">0 <small>ج.م / للأبد</small></div>
+          <ul><li>حجز غير محدود</li><li>طابور لايف</li><li>نقاط الولاء</li><li>تذكير قبل الميعاد</li></ul>
+          <a class="btn line" href="#download">حمّل التطبيق</a>
+        </article>
+        <article class="plan hl" data-reveal>
+          <h3>حلاق مستقل</h3>
+          <div class="price">149 <small>ج.م / شهر</small></div>
+          <ul><li>صفحة حجز باسمك</li><li>طابور لايف</li><li>تقارير إيراد يومية</li><li>تذكير تلقائي للعملاء</li><li>دعم على واتساب</li></ul>
+          <a class="btn primary" style="background:#fff;color:var(--green)" href="#download">ابدأ التجربة</a>
+        </article>
+        <article class="plan" data-reveal>
+          <h3>فرع</h3>
+          <div class="price">390 <small>ج.م / شهر</small></div>
+          <ul><li>حتى 6 حلاقين</li><li>حساب كاشير</li><li>تقارير لكل حلاق</li><li>إدارة الباقات</li><li>ربط رسائل الواتساب</li></ul>
+          <a class="btn line" href="#download">كلّم المبيعات</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap faq">
+      <div class="head" data-reveal><h2>أسئلة قبل التحميل</h2></div>
+      <details data-reveal><summary>محتاج أسجل حساب عشان أحجز؟</summary><p>أيوه، برقم الموبايل بس. مفيش إيميل ولا كلمة سر — كود بيوصلك في رسالة.</p></details>
+      <details data-reveal><summary>الطابور اللايف دقيق قد إيه؟</summary><p>الحلاق بيدوس زر مع كل عميل، فالتحديث بيحصل في نفس اللحظة. لو الحلاق نسي، التطبيق بيفكّره بعد 40 دقيقة.</p></details>
+      <details data-reveal><summary>بيقبل الدفع الإلكتروني؟</summary><p>الدفع في الفرع كاش أو إنستاباي. المحفظة في التطبيق بتُستخدم لدفع الباقات بس.</p></details>
+      <details data-reveal><summary>الفرع بتاعي مش موجود</summary><p>التطبيق بيشتغل في 3 فروع دلوقتي في القاهرة. لو عندك فرع وتحتاج تربطه، كلّمنا وهنفعّله في 48 ساعة.</p></details>
+    </div>
+  </section>
+
+  <section id="download">
+    <div class="wrap">
+      <div class="download" data-reveal>
+        <div>
+          <h2>نزّل الأسطى وابدأ من أقرب فرع</h2>
+          <p>التطبيق بيشتغل على أندرويد وآيفون، وحجمه 28 ميجا.</p>
+        </div>
+        <div class="store">
+          <a href="#main">Google Play</a>
+          <a href="#main">App Store</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap row">
+    <div><b>الأسطى</b> — تطبيق حجز حلاقة · القاهرة</div>
+    <div>نموذج توضيحي من Nexora · أرقام وأسعار للعرض فقط</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce||!('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('motion-ready');
+  var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{rootMargin:'0px 0px -12% 0px',threshold:0});
+  document.querySelectorAll('[data-reveal]').forEach(function(el){io.observe(el);});
+})();
+</script>
 </body>
 </html>
