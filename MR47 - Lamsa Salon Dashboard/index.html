@@ -2,27 +2,296 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lamsa Salon - demo</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لمسة — لوحة إدارة الصالون</title>
+<meta name="description" content="لوحة إدارة صالون: مواعيد اليوم، إيراد الأسبوع، أداء الفريق، وملفات العميلات في شاشة واحدة.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563EB'/%3E%3Cpath d='M20 42V28h6v14h-6zm12 0V22h6v20h-6zm12 0V32h6v10h-6z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Inter',sans-serif;background:#0a0a0a;color:#e0e0e0;min-height:100vh;display:flex;align-items:center;justify-content:center}
-.hero{text-align:center;padding:60px 40px;max-width:650px}
-.badge{display:inline-block;padding:6px 18px;border-radius:20px;font-size:0.8em;font-weight:600;background:#f472b622;color:#f472b6;border:1px solid #f472b644;margin-bottom:28px}
-h1{font-size:2.4em;font-weight:700;color:#fff;margin-bottom:16px}
-p{color:#9a9a9a;font-size:1.1em;line-height:1.7;margin-bottom:40px}
-.status{display:inline-flex;align-items:center;gap:8px;padding:12px 28px;border-radius:12px;background:#1a1a1a;border:1px solid #2e2e2e;font-size:0.9em;color:#6b6b6b}
-.dot{width:8px;height:8px;border-radius:50%;background:#fbbf24;animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+:root{
+  --bg:#F6F8FB; --panel:#fff; --ink:#0F172A; --muted:#64748B; --line:#E2E8F0;
+  --blue:#2563EB; --blue-soft:#EFF4FF; --orange:#EA580C; --green:#0F9D58; --red:#DC2626;
+  --f-num:'Plus Jakarta Sans',sans-serif; --f-body:'Tajawal',sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{margin:0;font-weight:700;line-height:1.3}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+.skip{position:absolute;inset-inline-start:-9999px;background:var(--blue);color:#fff;padding:.6rem 1rem;z-index:99}
+.skip:focus{inset-inline-start:1rem}
+.layout{display:grid;grid-template-columns:1fr;min-height:100dvh}
+@media(min-width:1000px){.layout{grid-template-columns:250px 1fr}}
+.side{background:#0B1220;color:#CBD5E1;padding:1.2rem 1rem;display:none;flex-direction:column;gap:.4rem;position:sticky;top:0;height:100dvh}
+@media(min-width:1000px){.side{display:flex}}
+.side .brand{display:flex;align-items:center;gap:.6rem;color:#fff;font-weight:700;font-size:1.05rem;margin-bottom:1.4rem;padding-inline:.4rem}
+.side .brand i{width:30px;height:30px;border-radius:9px;background:var(--blue);display:grid;place-items:center;font-style:normal;font-size:.9rem}
+.side nav{display:grid;gap:.2rem}
+.side nav button{all:unset;cursor:pointer;display:flex;align-items:center;gap:.7rem;padding:.7rem .8rem;border-radius:9px;font-size:.92rem;color:#B6C2D2;min-height:44px}
+.side nav button:hover{background:#16203A;color:#fff}
+.side nav button[aria-current="page"]{background:var(--blue);color:#fff;font-weight:700}
+.side .foot{margin-top:auto;font-size:.78rem;color:#7C8BA1;padding:.8rem .4rem 0;border-top:1px solid #1E293B}
+.main{min-width:0;display:flex;flex-direction:column}
+.top{background:#fff;border-bottom:1px solid var(--line);padding:.8rem 1rem;display:flex;align-items:center;gap:.8rem;position:sticky;top:0;z-index:20}
+.top .mob{display:flex;align-items:center;gap:.5rem;font-weight:700}
+@media(min-width:1000px){.top .mob{display:none}}
+.top .search{display:none;align-items:center;gap:.5rem;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:.45rem .8rem;font-size:.86rem;color:var(--muted);min-width:240px}
+@media(min-width:760px){.top .search{display:flex}}
+.top .right{margin-inline-start:auto;display:flex;align-items:center;gap:.6rem}
+.chip{font-size:.76rem;background:var(--blue-soft);color:var(--blue);border-radius:999px;padding:.3rem .7rem;font-weight:700}
+.avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(140deg,#2563EB,#0F172A);color:#fff;display:grid;place-items:center;font-size:.8rem;font-weight:700}
+.content{padding:1rem;display:grid;gap:1rem;max-width:1300px;width:100%}
+@media(min-width:760px){.content{padding:1.6rem;gap:1.2rem}}
+.pagehead{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:end;justify-content:space-between}
+.pagehead h1{font-size:clamp(1.3rem,3vw,1.6rem)}
+.pagehead p{color:var(--muted);font-size:.87rem;margin-top:.2rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:42px;padding:.5rem 1rem;border-radius:9px;border:1px solid var(--line);background:#fff;font-family:var(--f-body);font-size:.87rem;font-weight:700;cursor:pointer;color:var(--ink)}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.kpis{display:grid;gap:.8rem;grid-template-columns:repeat(2,1fr)}
+@media(min-width:900px){.kpis{grid-template-columns:repeat(4,1fr)}}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1rem}
+.kpi .lbl{font-size:.78rem;color:var(--muted)}
+.kpi .val{font-family:var(--f-num);font-size:1.5rem;font-weight:700;font-variant-numeric:tabular-nums;margin-top:.25rem}
+.kpi .delta{font-size:.76rem;margin-top:.3rem;display:inline-flex;gap:.25rem;align-items:center}
+.up{color:var(--green)} .down{color:var(--red)}
+.grid2{display:grid;gap:1rem}
+@media(min-width:1000px){.grid2{grid-template-columns:1.35fr .65fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1rem}
+.card h2{font-size:.98rem}
+.card .sub{font-size:.78rem;color:var(--muted);margin-top:.15rem}
+.cardhead{display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin-bottom:.9rem}
+table{width:100%;border-collapse:collapse;font-size:.86rem}
+th,td{text-align:start;padding:.6rem .4rem;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:.74rem;color:var(--muted);font-weight:700;text-transform:none}
+td.num{font-family:var(--f-num);font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:none}
+.status{font-size:.72rem;font-weight:700;border-radius:999px;padding:.15rem .55rem;display:inline-block}
+.s-ok{background:#E8F5EC;color:#0B7A43}
+.s-wait{background:#FFF3E6;color:#B4530A}
+.s-late{background:#FDECEC;color:#B32020}
+.tbl-wrap{overflow-x:auto}
+.chart{display:flex;align-items:flex-end;gap:.5rem;height:150px;padding-top:.6rem}
+.bar{flex:1;background:var(--blue-soft);border-radius:6px 6px 0 0;position:relative;min-height:6px}
+.bar span{position:absolute;inset-inline:0;bottom:-1.4rem;text-align:center;font-size:.68rem;color:var(--muted)}
+.bar i{position:absolute;inset:0;background:var(--blue);border-radius:6px 6px 0 0;display:block}
+.bar b{position:absolute;top:-1.25rem;inset-inline:0;text-align:center;font-size:.66rem;font-family:var(--f-num);color:var(--muted);font-weight:600}
+.staff{display:grid;gap:.7rem}
+.staff .row{display:grid;gap:.3rem}
+.staff .who{display:flex;justify-content:space-between;font-size:.84rem}
+.staff .who span{color:var(--muted);font-family:var(--f-num);font-variant-numeric:tabular-nums}
+.track{height:7px;background:var(--bg);border-radius:999px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--blue);border-radius:999px}
+.track.o i{background:var(--orange)}
+.list{display:grid;gap:.6rem}
+.appt{display:grid;gap:.4rem;padding:.7rem;border:1px solid var(--line);border-radius:10px;grid-template-columns:auto 1fr auto;align-items:center}
+.appt time{font-family:var(--f-num);font-variant-numeric:tabular-nums;font-size:.84rem;font-weight:700;color:var(--blue);background:var(--blue-soft);border-radius:7px;padding:.3rem .5rem}
+.appt .who b{display:block;font-size:.88rem}
+.appt .who span{font-size:.76rem;color:var(--muted)}
+.view{display:none}
+.view.on{display:grid;gap:1rem}
+.mobnav{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:.5rem .3rem;z-index:30}
+@media(min-width:1000px){.mobnav{display:none}}
+.mobnav button{all:unset;cursor:pointer;font-size:.68rem;color:var(--muted);display:grid;justify-items:center;gap:.15rem;padding:.3rem .6rem;min-width:64px;min-height:44px}
+.mobnav button[aria-current="page"]{color:var(--blue);font-weight:700}
+.note{font-size:.8rem;color:var(--muted);background:var(--blue-soft);border-radius:9px;padding:.7rem .9rem}
+footer{padding:1.4rem;font-size:.76rem;color:var(--muted);text-align:center}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 </style>
 </head>
 <body>
-<div class="hero">
-<div class="badge">صالون</div>
-<h1>Lamsa Salon</h1>
-<p>صالون لمسة حجز وعروض</p>
-<div class="status"><span class="dot"></span> Coming Soon</div>
+<a class="skip" href="#main">تجاوز إلى المحتوى</a>
+<div class="layout">
+  <aside class="side">
+    <div class="brand"><i>ل</i> لمسة · الصالون</div>
+    <nav aria-label="التنقل الرئيسي">
+      <button data-go="overview" aria-current="page">◧ نظرة عامة</button>
+      <button data-go="appointments">◷ المواعيد</button>
+      <button data-go="clients">☺ العميلات</button>
+      <button data-go="team">✂ الفريق</button>
+      <button data-go="reports">▤ التقارير</button>
+    </nav>
+    <div class="foot">فرع المعادي · وردية النهاردة<br>١١:٠٠ ص — ٩:٠٠ م</div>
+  </aside>
+
+  <div class="main" id="main">
+    <div class="top">
+      <div class="mob"><span class="avatar" style="width:28px;height:28px;font-size:.7rem">ل</span> لمسة</div>
+      <div class="search">⌕ ابحث باسم العميلة أو رقم الموبايل</div>
+      <div class="right">
+        <span class="chip">وردية النهاردة</span>
+        <span class="avatar">نه</span>
+      </div>
+    </div>
+
+    <div class="content">
+      <section class="view on" id="v-overview">
+        <div class="pagehead">
+          <div><h1>نظرة عامة</h1><p>السبت ٢٠ ديسمبر · فرع المعادي</p></div>
+          <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+            <button class="btn">تصدير CSV</button>
+            <button class="btn primary" data-go="appointments">+ ميعاد جديد</button>
+          </div>
+        </div>
+
+        <div class="kpis">
+          <div class="kpi"><div class="lbl">إيراد اليوم</div><div class="val">8,450 <span style="font-size:.8rem;font-weight:400">ج.م</span></div><div class="delta up">▲ 12% عن السبت اللي فات</div></div>
+          <div class="kpi"><div class="lbl">مواعيد النهاردة</div><div class="val">23</div><div class="delta up">▲ 4 مواعيد</div></div>
+          <div class="kpi"><div class="lbl">نسبة الحضور</div><div class="val">91%</div><div class="delta down">▼ 3% عن المتوسط</div></div>
+          <div class="kpi"><div class="lbl">متوسط الفاتورة</div><div class="val">367 <span style="font-size:.8rem;font-weight:400">ج.م</span></div><div class="delta up">▲ 18 ج.م</div></div>
+        </div>
+
+        <div class="grid2">
+          <div class="card">
+            <div class="cardhead"><div><h2>إيراد آخر ٧ أيام</h2><div class="sub">الإجمالي 47,900 ج.م · متوسط 6,843 ج.م</div></div><span class="chip">بالجنيه</span></div>
+            <div class="chart" role="img" aria-label="إيراد الأسبوع: الأحد 6100، الاتنين 5400، الثلاثاء 6900، الأربعاء 7200، الخميس 8900، الجمعة 4900، السبت 8450">
+              <div class="bar"><b>6.1</b><i style="height:69%"></i><span>أحد</span></div>
+              <div class="bar"><b>5.4</b><i style="height:61%"></i><span>اتنين</span></div>
+              <div class="bar"><b>6.9</b><i style="height:78%"></i><span>تلات</span></div>
+              <div class="bar"><b>7.2</b><i style="height:81%"></i><span>أربع</span></div>
+              <div class="bar"><b>8.9</b><i style="height:100%"></i><span>خميس</span></div>
+              <div class="bar"><b>4.9</b><i style="height:55%"></i><span>جمعة</span></div>
+              <div class="bar"><b>8.4</b><i style="height:94%"></i><span>سبت</span></div>
+            </div>
+            <div style="height:1.6rem"></div>
+          </div>
+
+          <div class="card">
+            <div class="cardhead"><div><h2>أداء الفريق</h2><div class="sub">نسبة إشغال اليوم</div></div></div>
+            <div class="staff">
+              <div class="row"><div class="who"><b>هبة — صبغة وقص</b><span>92%</span></div><div class="track"><i style="width:92%"></i></div></div>
+              <div class="row"><div class="who"><b>نور — مكياج</b><span>78%</span></div><div class="track"><i style="width:78%"></i></div></div>
+              <div class="row"><div class="who"><b>سارة — أظافر</b><span>64%</span></div><div class="track o"><i style="width:64%"></i></div></div>
+              <div class="row"><div class="who"><b>مي — تنظيف بشرة</b><span>45%</span></div><div class="track o"><i style="width:45%"></i></div></div>
+            </div>
+            <p class="note" style="margin-top:1rem">سارة ومي عندهم فاضي بعد ٥ العصر — ينفع تتحوّل لهم حجوزات.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="cardhead"><div><h2>الجاي النهاردة</h2><div class="sub">٤ مواعيد قدامك</div></div><button class="btn" data-go="appointments">كل المواعيد</button></div>
+          <div class="list">
+            <div class="appt"><time>12:30</time><div class="who"><b>منى عبد الرحمن</b><span>قص + سيشوار · هبة</span></div><span class="status s-ok">مؤكد</span></div>
+            <div class="appt"><time>1:15</time><div class="who"><b>ياسمين طارق</b><span>صبغة كاملة · هبة</span></div><span class="status s-wait">لم تصل</span></div>
+            <div class="appt"><time>2:00</time><div class="who"><b>دعاء سمير</b><span>مناكير · سارة</span></div><span class="status s-ok">مؤكد</span></div>
+            <div class="appt"><time>2:45</time><div class="who"><b>هند مصطفى</b><span>تنظيف بشرة · مي</span></div><span class="status s-late">متأخرة ١٠ د</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="v-appointments">
+        <div class="pagehead"><div><h1>المواعيد</h1><p>٢٣ ميعاد · السبت ٢٠ ديسمبر</p></div><button class="btn primary">+ ميعاد جديد</button></div>
+        <div class="card">
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>الوقت</th><th>العميلة</th><th>الخدمة</th><th>الفريق</th><th>السعر</th><th>الحالة</th></tr></thead>
+              <tbody>
+                <tr><td class="num">11:00</td><td>سلمى فؤاد</td><td>قص وتصفيف</td><td>هبة</td><td class="num">280</td><td><span class="status s-ok">تمت</span></td></tr>
+                <tr><td class="num">11:45</td><td>أميرة نبيل</td><td>مناكير + بديكير</td><td>سارة</td><td class="num">320</td><td><span class="status s-ok">تمت</span></td></tr>
+                <tr><td class="num">12:30</td><td>منى عبد الرحمن</td><td>قص + سيشوار</td><td>هبة</td><td class="num">350</td><td><span class="status s-ok">مؤكد</span></td></tr>
+                <tr><td class="num">1:15</td><td>ياسمين طارق</td><td>صبغة كاملة</td><td>هبة</td><td class="num">950</td><td><span class="status s-wait">لم تصل</span></td></tr>
+                <tr><td class="num">2:00</td><td>دعاء سمير</td><td>مناكير</td><td>سارة</td><td class="num">180</td><td><span class="status s-ok">مؤكد</span></td></tr>
+                <tr><td class="num">2:45</td><td>هند مصطفى</td><td>تنظيف بشرة</td><td>مي</td><td class="num">420</td><td><span class="status s-late">متأخرة</span></td></tr>
+                <tr><td class="num">3:30</td><td>ريم خالد</td><td>مكياج سواريه</td><td>نور</td><td class="num">1,100</td><td><span class="status s-ok">مؤكد</span></td></tr>
+                <tr><td class="num">5:00</td><td>شيرين عادل</td><td>قص</td><td>مي</td><td class="num">250</td><td><span class="status s-ok">مؤكد</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="note">المواعيد بتتأكد تلقائيًا على واتساب قبل الميعاد بساعتين. اللي مش بترد بتتحوّل «لم تصل» وتاخد مكانها قايمة الانتظار.</p>
+      </section>
+
+      <section class="view" id="v-clients">
+        <div class="pagehead"><div><h1>العميلات</h1><p>٣٤١ عميلة · ١٢٦ زيارة الشهر ده</p></div><button class="btn">تصدير</button></div>
+        <div class="card">
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>العميلة</th><th>آخر زيارة</th><th>عدد الزيارات</th><th>إجمالي الصرف</th><th>الخدمة المفضلة</th></tr></thead>
+              <tbody>
+                <tr><td>هند مصطفى</td><td class="num">12 ديسمبر</td><td class="num">24</td><td class="num">9,180</td><td>تنظيف بشرة</td></tr>
+                <tr><td>منى عبد الرحمن</td><td class="num">6 ديسمبر</td><td class="num">19</td><td class="num">6,450</td><td>قص + سيشوار</td></tr>
+                <tr><td>ريم خالد</td><td class="num">28 نوفمبر</td><td class="num">7</td><td class="num">5,900</td><td>مكياج</td></tr>
+                <tr><td>ياسمين طارق</td><td class="num">1 ديسمبر</td><td class="num">11</td><td class="num">4,870</td><td>صبغة</td></tr>
+                <tr><td>دعاء سمير</td><td class="num">18 ديسمبر</td><td class="num">14</td><td class="num">2,340</td><td>مناكير</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card"><h2 style="margin-bottom:.4rem">فرص متابعة</h2><p class="note">٩ عميلات عدّى عليهم ٦ أسابيع من غير زيارة وآخر صرف لكل واحدة فوق 1,500 ج.م. المنصة بتجهّز رسالة متابعة باسم كل واحدة.</p></div>
+      </section>
+
+      <section class="view" id="v-team">
+        <div class="pagehead"><div><h1>الفريق</h1><p>٤ عضوات · وردية واحدة</p></div><button class="btn primary">+ إضافة عضوة</button></div>
+        <div class="kpis">
+          <div class="kpi"><div class="lbl">ساعات مشغولة اليوم</div><div class="val">27.5</div><div class="delta">من 34 ساعة متاحة</div></div>
+          <div class="kpi"><div class="lbl">إيراد لكل عضوة</div><div class="val">2,112</div><div class="delta">متوسط اليوم</div></div>
+          <div class="kpi"><div class="lbl">عمولات مستحقة</div><div class="val">1,180</div><div class="delta">تُصرف آخر الشهر</div></div>
+          <div class="kpi"><div class="lbl">تقييم العميلات</div><div class="val">4.7</div><div class="delta">من ٥ · ٨٩ تقييم</div></div>
+        </div>
+        <div class="card">
+          <div class="staff">
+            <div class="row"><div class="who"><b>هبة · كبيرة الفريق</b><span>8.5 ساعة مشغولة</span></div><div class="track"><i style="width:94%"></i></div></div>
+            <div class="row"><div class="who"><b>نور · مكياج</b><span>6.5 ساعة</span></div><div class="track"><i style="width:78%"></i></div></div>
+            <div class="row"><div class="who"><b>سارة · أظافر</b><span>5 ساعات</span></div><div class="track o"><i style="width:62%"></i></div></div>
+            <div class="row"><div class="who"><b>مي · بشرة</b><span>3.5 ساعة</span></div><div class="track o"><i style="width:44%"></i></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="v-reports">
+        <div class="pagehead"><div><h1>التقارير</h1><p>ديسمبر · حتى ٢٠</p></div></div>
+        <div class="kpis">
+          <div class="kpi"><div class="lbl">إيراد الشهر</div><div class="val">118,400</div><div class="delta up">▲ 8% عن نوفمبر</div></div>
+          <div class="kpi"><div class="lbl">خدمات منفذة</div><div class="val">312</div><div class="delta">٣٤ خدمة مختلفة</div></div>
+          <div class="kpi"><div class="lbl">نسبة إعادة الزيارة</div><div class="val">64%</div><div class="delta">خلال ٤٥ يوم</div></div>
+          <div class="kpi"><div class="lbl">إلغاء</div><div class="val">5.2%</div><div class="delta down">▼ 1.1%</div></div>
+        </div>
+        <div class="card">
+          <h2 style="margin-bottom:.6rem">أعلى ٥ خدمات</h2>
+          <div class="tbl-wrap">
+            <table><thead><tr><th>الخدمة</th><th>عدد</th><th>الإيراد</th><th>متوسط السعر</th></tr></thead>
+            <tbody>
+              <tr><td>قص وتصفيف</td><td class="num">96</td><td class="num">28,800</td><td class="num">300</td></tr>
+              <tr><td>صبغة</td><td class="num">41</td><td class="num">38,950</td><td class="num">950</td></tr>
+              <tr><td>مكياج</td><td class="num">18</td><td class="num">19,800</td><td class="num">1,100</td></tr>
+              <tr><td>مناكير + بديكير</td><td class="num">74</td><td class="num">23,680</td><td class="num">320</td></tr>
+              <tr><td>تنظيف بشرة</td><td class="num">29</td><td class="num">12,180</td><td class="num">420</td></tr>
+            </tbody></table>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <nav class="mobnav" aria-label="تنقل الموبايل">
+      <button data-go="overview" aria-current="page">◧<span>نظرة</span></button>
+      <button data-go="appointments">◷<span>مواعيد</span></button>
+      <button data-go="clients">☺<span>عميلات</span></button>
+      <button data-go="team">✂<span>فريق</span></button>
+      <button data-go="reports">▤<span>تقارير</span></button>
+    </nav>
+    <footer>نموذج توضيحي من Nexora · بيانات تجريبية للعرض</footer>
+  </div>
 </div>
+
+<script>
+(function(){
+  var views={overview:'v-overview',appointments:'v-appointments',clients:'v-clients',team:'v-team',reports:'v-reports'};
+  function go(key){
+    Object.keys(views).forEach(function(k){
+      var el=document.getElementById(views[k]);
+      if(el) el.classList.toggle('on',k===key);
+    });
+    document.querySelectorAll('[data-go]').forEach(function(b){
+      if(b.closest('.mobnav')||b.closest('.side nav')) b.setAttribute('aria-current', b.dataset.go===key?'page':'false');
+    });
+    window.scrollTo({top:0,behavior:'auto'});
+    var h=document.getElementById('v-'+key).querySelector('h1'); if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true});}
+  }
+  document.querySelectorAll('[data-go]').forEach(function(b){
+    b.addEventListener('click',function(){ go(b.dataset.go); });
+  });
+})();
+</script>
 </body>
 </html>
